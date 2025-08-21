@@ -1,0 +1,178 @@
+﻿@model hotel.Models.StatisticsViewModel
+
+@{
+    ViewBag.Title = "Tableau de Bord Administrateur";
+    Layout = ViewBag.Layout;
+}
+
+<div class="container mt-5">
+    <h2 class="text-center mb-4" style="font-weight: bold; font-size: 2.5rem;">Tableau de Bord Administrateur</h2>
+
+    <div class="row">
+        <div class="col-md-12">
+            <h3 class="text-center mb-5" style="font-size: 1.8rem; color: #555;">Statistiques du site</h3>
+            <div class="row text-center">
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm border-0 stat-card">
+                        <div class="card-body">
+                            <i class="bi bi-calendar-check fa-3x text-primary mb-3"></i>
+                            <h5 style="font-size: 1.2rem;">Total des Réservations</h5>
+                            <canvas id="reservationsChart" class="mt-3" style="max-height: 200px;"></canvas>
+                            <p class="mt-3 stat-description">Ce diagramme affiche le nombre total de réservations effectuées sur le site. Cela vous permet de suivre l'évolution du nombre de réservations au fil du temps.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm border-0 stat-card">
+                        <div class="card-body">
+                            <i class="bi bi-people fa-3x text-success mb-3"></i>
+                            <h5 style="font-size: 1.2rem;">Total des Clients</h5>
+                            <canvas id="clientsChart" class="mt-3" style="max-height: 200px;"></canvas>
+                            <p class="mt-3 stat-description">Le nombre total de clients inscrits est représenté ici. Cette statistique montre la base d'utilisateurs de l'hôtel.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="col-md-4 mb-4">
+                    <div class="card shadow-sm border-0 stat-card">
+                        <div class="card-body">
+                            <i class="bi bi-door-open fa-3x text-warning mb-3"></i>
+                            <h5 style="font-size: 1.2rem;">Total des Chambres</h5>
+                            <canvas id="roomsChart" class="mt-3" style="max-height: 200px;"></canvas>
+                            <p class="mt-3 stat-description">Ce graphique indique le nombre de chambres disponibles dans l'hôtel. Il aide à surveiller les ressources de l'établissement.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons/font/bootstrap-icons.css" />
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+<script>
+    var totalReservations = @Model.TotalReservations;
+    var totalClients = @Model.TotalClients;
+    var totalRooms = @Model.TotalRooms;
+
+    var chartOptions = {
+        responsive: true,
+        maintainAspectRatio: false,
+        animation: {
+            duration: 1500,
+            easing: 'easeOutBounce'
+        },
+        plugins: {
+            legend: {
+                display: false
+            }
+        },
+        scales: {
+            x: {
+                grid: {
+                    display: false
+                }
+            },
+            y: {
+                beginAtZero: true,
+                grid: {
+                    borderDash: [5, 5],
+                    color: "#ddd"
+                }
+            }
+        }
+    };
+
+    var ctxReservations = document.getElementById('reservationsChart').getContext('2d');
+    var reservationsChart = new Chart(ctxReservations, {
+        type: 'bar',
+        data: {
+            labels: ['Réservations'],
+            datasets: [{
+                label: 'Total Réservations',
+                data: [totalReservations],
+                backgroundColor: ['rgba(76, 175, 80, 0.7)'],
+                borderColor: ['#4CAF50'],
+                borderWidth: 1
+            }]
+        },
+        options: chartOptions
+    });
+
+    var ctxClients = document.getElementById('clientsChart').getContext('2d');
+    var clientsChart = new Chart(ctxClients, {
+        type: 'bar',
+        data: {
+            labels: ['Clients'],
+            datasets: [{
+                label: 'Total Clients',
+                data: [totalClients],
+                backgroundColor: ['rgba(255, 152, 0, 0.7)'],
+                borderColor: ['#FF9800'],
+                borderWidth: 1
+            }]
+        },
+        options: chartOptions
+    });
+
+    var ctxRooms = document.getElementById('roomsChart').getContext('2d');
+    var roomsChart = new Chart(ctxRooms, {
+        type: 'bar',
+        data: {
+            labels: ['Chambres'],
+            datasets: [{
+                label: 'Total Chambres',
+                data: [totalRooms],
+                backgroundColor: ['rgba(33, 150, 243, 0.7)'],
+                borderColor: ['#2196F3'],
+                borderWidth: 1
+            }]
+        },
+        options: chartOptions
+    });
+</script>
+
+<style>
+    .stat-card {
+        transition: transform 0.3s;
+    }
+
+        .stat-card:hover {
+            transform: scale(1.05);
+        }
+
+    .stat-description {
+        font-size: 0.9rem;
+    }
+
+    .light-mode {
+        background-color: #ffffff;
+        color: #000000;
+    }
+
+        .light-mode .stat-card {
+            background-color: #f9f9f9;
+            color: #000000;
+        }
+
+        .light-mode .stat-description {
+            color: #555;
+        }
+
+    .dark-mode {
+        background-color: #121212;
+        color: #ffffff;
+    }
+
+        .dark-mode .stat-card {
+            background-color: #1f1f1f;
+            color: #ffffff;
+        }
+
+        .dark-mode .stat-description {
+            color: #cccccc;
+        }
+</style>

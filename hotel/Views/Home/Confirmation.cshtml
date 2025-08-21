@@ -1,0 +1,22 @@
+﻿@model hotel.Models.Reservations
+
+@{
+    ViewBag.Title = "Confirmation de paiement";
+}
+
+<h2>Merci pour votre paiement !</h2>
+<p>Votre paiement pour la réservation de la chambre @Model.Chambre.Nom a été effectué avec succès.</p>
+
+<p>Vous serez redirigé vers vos réservations dans <span id="countdown">5</span> secondes...</p>
+<script>
+    var countdownElement = document.getElementById("countdown");
+    var countdown = 5;
+
+    setInterval(function () {
+        countdown--;
+        countdownElement.textContent = countdown;
+        if (countdown <= 0) {
+            window.location.href = '@Url.Action("MesReservations", "Home")';
+        }
+    }, 1000);
+</script>

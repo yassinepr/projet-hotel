@@ -1,0 +1,192 @@
+﻿@model hotel.Models.User
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" rel="stylesheet" />
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet" />
+
+<div class="container mt-5">
+    @if (TempData["SuccessMessage"] != null)
+    {
+        <div class="alert alert-success alert-dismissible fade show d-flex align-items-center" role="alert">
+            <i class="fas fa-check-circle me-2"></i> @TempData["SuccessMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    @if (TempData["ErrorMessage"] != null)
+    {
+        <div class="alert alert-danger alert-dismissible fade show d-flex align-items-center" role="alert">
+            <i class="fas fa-times-circle me-2"></i> @TempData["ErrorMessage"]
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    }
+
+    <div class="card shadow-lg border-0" style="border-radius: 15px;">
+        <div class="card-header text-center text-white" style="background: linear-gradient(90deg, #1d3557, #457b9d); border-radius: 15px 15px 0 0;">
+            <h2 class="m-0">
+                <i class="fas fa-user-circle"></i> Mon Profil
+            </h2>
+        </div>
+        <div class="card-body p-4">
+            <h3 class="text-primary mb-4"><i class="fas fa-info-circle"></i> Informations personnelles</h3>
+            <ul class="list-group mb-4">
+                <li class="list-group-item border-0 ps-0"><strong>Nom :</strong> @Model.Nom</li>
+                <li class="list-group-item border-0 ps-0"><strong>Prénom :</strong> @Model.Prenom</li>
+                <li class="list-group-item border-0 ps-0"><strong>Email :</strong> @Model.Email</li>
+                <li class="list-group-item border-0 ps-0"><strong>Date d'inscription :</strong> @Model.DateInscription.ToString("dd/MM/yyyy")</li>
+            </ul>
+
+            <button id="togglePasswordForm" class="btn btn-primary w-100 mb-3">
+                <i class="fas fa-key"></i> Changer le mot de passe
+            </button>
+
+            <div id="passwordForm" class="bg-light p-4 rounded shadow-sm" style="display: none;">
+                <h3 class="text-secondary mb-3"><i class="fas fa-lock"></i> Modifier le mot de passe</h3>
+                @using (Html.BeginForm("ChangePassword", "Account", FormMethod.Post))
+                {
+                    @Html.AntiForgeryToken()
+
+                    <div class="form-floating mb-3 position-relative">
+                        <input type="password" name="ancienMotDePasse" class="form-control" id="ancienMotDePasse" placeholder="Ancien mot de passe" required />
+                        <label for="ancienMotDePasse"><i class="fas fa-unlock-alt"></i> Ancien mot de passe</label>
+                        <i class="fas fa-eye-slash position-absolute end-0 top-50 translate-middle-y pe-3 password-toggle" data-target="#ancienMotDePasse"></i>
+                    </div>
+                    <div class="form-floating mb-3 position-relative">
+                        <input type="password" name="nouveauMotDePasse" class="form-control" id="nouveauMotDePasse" placeholder="Nouveau mot de passe" required />
+                        <label for="nouveauMotDePasse"><i class="fas fa-key"></i> Nouveau mot de passe</label>
+                        <i class="fas fa-eye-slash position-absolute end-0 top-50 translate-middle-y pe-3 password-toggle" data-target="#nouveauMotDePasse"></i>
+                        <div class="progress mt-2">
+                            <div id="passwordStrength" class="progress-bar" role="progressbar" style="width: 0%;"></div>
+                        </div>
+                        <div id="passwordCriteria" class="mt-2">
+                            <ul class="list-unstyled">
+                                <li id="length" class="text-danger"><i class="fas fa-times-circle"></i> Minimum 8 caractères</li>
+                                <li id="uppercase" class="text-danger"><i class="fas fa-times-circle"></i> Au moins une majuscule</li>
+                                <li id="lowercase" class="text-danger"><i class="fas fa-times-circle"></i> Au moins une minuscule</li>
+                                <li id="number" class="text-danger"><i class="fas fa-times-circle"></i> Au moins un chiffre</li>
+                            </ul>
+                        </div>
+                    </div>
+                    <div class="form-floating mb-3 position-relative">
+                        <input type="password" name="confirmerMotDePasse" class="form-control" id="confirmerMotDePasse" placeholder="Confirmer mot de passe" required />
+                        <label for="confirmerMotDePasse"><i class="fas fa-key"></i> Confirmer le mot de passe</label>
+                        <i class="fas fa-eye-slash position-absolute end-0 top-50 translate-middle-y pe-3 password-toggle" data-target="#confirmerMotDePasse"></i>
+                        <div id="confirmPasswordMessage" class="text-danger"></div>
+                    </div>
+                    <button type="submit" id="submitButton" class="btn btn-success w-100" disabled>
+                        <i class="fas fa-check"></i> Modifier
+                    </button>
+                }
+            </div>
+        </div>
+    </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const passwordToggles = document.querySelectorAll(".password-toggle");
+        passwordToggles.forEach(toggle => {
+            toggle.addEventListener("click", function () {
+                const target = document.querySelector(this.dataset.target);
+                if (target.type === "password") {
+                    target.type = "text";
+                    this.classList.replace("fa-eye-slash", "fa-eye");
+                } else {
+                    target.type = "password";
+                    this.classList.replace("fa-eye", "fa-eye-slash");
+                }
+            });
+        });
+
+        const passwordField = document.getElementById("nouveauMotDePasse");
+        const confirmPasswordField = document.getElementById("confirmerMotDePasse");
+        const submitButton = document.getElementById("submitButton");
+        const passwordStrengthBar = document.getElementById("passwordStrength");
+        const passwordCriteria = {
+            length: document.getElementById("length"),
+            uppercase: document.getElementById("uppercase"),
+            lowercase: document.getElementById("lowercase"),
+            number: document.getElementById("number"),
+        };
+
+        function validatePassword(password) {
+            let valid = 0;
+            const criteria = {
+                length: /.{8,}/,
+                uppercase: /[A-Z]/,
+                lowercase: /[a-z]/,
+                number: /[0-9]/,
+            };
+
+            Object.entries(criteria).forEach(([key, regex]) => {
+                if (regex.test(password)) {
+                    passwordCriteria[key].classList.replace("text-danger", "text-success");
+                    passwordCriteria[key].querySelector("i").classList.replace("fa-times-circle", "fa-check-circle");
+                    valid++;
+                } else {
+                    passwordCriteria[key].classList.replace("text-success", "text-danger");
+                    passwordCriteria[key].querySelector("i").classList.replace("fa-check-circle", "fa-times-circle");
+                }
+            });
+
+            const strength = (valid / Object.keys(criteria).length) * 100;
+            passwordStrengthBar.style.width = strength + "%";
+            passwordStrengthBar.className = strength === 100 ? "progress-bar bg-success" : "progress-bar bg-warning";
+
+            return valid === Object.keys(criteria).length;
+        }
+
+        function validateConfirmPassword() {
+            const match = passwordField.value === confirmPasswordField.value;
+            const message = document.getElementById("confirmPasswordMessage");
+            message.textContent = match ? "" : "Les mots de passe ne correspondent pas.";
+            return match;
+        }
+
+        function checkFormValidity() {
+            const isPasswordValid = validatePassword(passwordField.value);
+            const isConfirmPasswordValid = validateConfirmPassword();
+            submitButton.disabled = !(isPasswordValid && isConfirmPasswordValid);
+        }
+
+        passwordField.addEventListener("input", checkFormValidity);
+        confirmPasswordField.addEventListener("input", checkFormValidity);
+
+        document.getElementById("togglePasswordForm").addEventListener("click", function () {
+            const form = document.getElementById("passwordForm");
+            form.style.display = form.style.display === "none" ? "block" : "none";
+            this.innerHTML = form.style.display === "block"
+                ? '<i class="fas fa-times"></i> Annuler'
+                : '<i class="fas fa-key"></i> Changer le mot de passe';
+            this.classList.toggle("btn-danger");
+            this.classList.toggle("btn-primary");
+        });
+    });
+</script>
+
+<style>
+    .card {
+        animation: fadeIn 0.8s ease-in-out;
+    }
+
+    .password-toggle {
+        cursor: pointer;
+        color: #6c757d;
+    }
+
+    .password-toggle:hover {
+        color: #495057;
+    }
+
+    @@keyframes fadeIn {
+        from {
+            opacity: 0;
+            transform: translateY(-20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+    }
+</style>

@@ -1,0 +1,255 @@
+﻿@model IEnumerable<hotel.Models.Chambre>
+
+<div class="container my-5">
+    <h2 class="text-center gradient-text">Nos Chambres</h2>
+
+    <div class="d-flex justify-content-center my-4">
+        <label for="priceFilter" class="mr-3">Filtrer par prix :</label>
+        <select id="priceFilter" class="form-control w-25" onchange="filterByPrice()">
+            <option value="all">Tous</option>
+            <option value="low">Moins de 100 $</option>
+            <option value="medium">100 $ - 200 $</option>
+            <option value="high">Plus de 200 $</option>
+        </select>
+    </div>
+
+    <div class="row" id="chambreList">
+        @foreach (var chambre in Model)
+        {
+            <div class="col-md-6 col-lg-4 mb-4 chambre-card" data-price="@chambre.Prix">
+                <div class="card shadow-sm h-100 hover-zoom" style="border: none; border-radius: 15px;">
+                    <div class="card-img-top position-relative">
+                        <img src="@Url.Content("~/" + chambre.ImageUrl)"
+                             alt="Chambre d'hôtel"
+                             class="img-fluid rounded-top img-zoom"
+                             style="height: 250px; width: 100%; object-fit: cover;"
+                             onerror="this.src='/Content/images/default-image.jpeg';">
+                        <div class="position-absolute text-white p-2" style="top: 10px; left: 10px; background-color: rgba(0, 0, 0, 0.5); border-radius: 5px;">
+                            <span>Niveau RDC</span>
+                            <span class="ml-2 star-glow">★ ★ ★ ★ ★</span>
+                        </div>
+                    </div>
+                    <div class="card-body d-flex flex-column justify-content-between">
+                        <div>
+                            <h5 class="card-title text-center text-primary">@chambre.Nom</h5>
+                            <p class="card-price text-center" style="color: #003366;">@chambre.Prix $</p>
+                            <p class="card-text text-center"><i class="fas fa-user"></i> 3 voyageurs • 30 m²</p>
+                            <p class="card-text text-muted text-center">@chambre.Description</p>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center mt-3">
+                            <a href="@Url.Action("Reservation", "Home", new { id = chambre.Id })" class="btn btn-primary w-50 reserve-button">Réserver</a>
+                            <a href="@Url.Action("Details", "Home", new { id = chambre.Id })" class="btn btn-outline-secondary w-50 ml-2">Détails</a>
+                        </div>
+                    </div>
+                    <div class="card-footer">
+                        <ul class="list-inline text-center mb-0">
+                            <li class="list-inline-item"><i class="fas fa-wifi"></i> WiFi</li>
+                            <li class="list-inline-item"><i class="fas fa-swimming-pool"></i> Piscine</li>
+                            <li class="list-inline-item"><i class="fas fa-utensils"></i> Restaurant</li>
+                            <li class="list-inline-item"><i class="fas fa-car"></i> Parking</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        }
+    </div>
+</div>
+
+<script>
+    function filterByPrice() {
+        const filterValue = document.getElementById("priceFilter").value;
+        const chambreCards = document.querySelectorAll(".chambre-card");
+
+        chambreCards.forEach(card => {
+            const price = parseFloat(card.getAttribute("data-price"));
+
+            if (
+                filterValue === "all" ||
+                (filterValue === "low" && price < 100) ||
+                (filterValue === "medium" && price >= 100 && price <= 200) ||
+                (filterValue === "high" && price > 200)
+            ) {
+                card.style.display = "block";
+            } else {
+                card.style.display = "none";
+            }
+        });
+    }
+</script>
+
+<style>
+    :root {
+        --color-primary: #0066cc;
+        --color-primary-hover: #004d99;
+        --color-secondary: #ff7f50;
+        --color-secondary-hover: #ff6347;
+        --color-light-gray: #f2f2f2;
+        --color-dark-gray: #333333;
+        --color-card-dark: #2c2c2c;
+        --color-red: #e63946;
+        --color-footer-gray: #444;
+    }
+
+    .gradient-text {
+        background: linear-gradient(to right, #ff7f50, #003366);
+        -webkit-background-clip: text;
+        color: transparent;
+        font-family: 'Playfair Display', serif;
+        font-weight: bold;
+        font-size: 2.5rem;
+        text-transform: uppercase;
+        letter-spacing: 2px;
+    }
+
+    .hover-zoom:hover {
+        transform: translateY(-10px);
+        transition: all 0.3s ease;
+        box-shadow: 0px 10px 20px rgba(0, 0, 0, 0.2);
+    }
+
+    .img-zoom {
+        transition: transform 0.5s ease;
+        transform-origin: center;
+    }
+
+        .img-zoom:hover {
+            transform: scale(1.15);
+            filter: brightness(0.9);
+        }
+
+    .star-glow {
+        animation: glow 1.5s infinite alternate;
+    }
+
+    @@keyframes glow {
+        0% {
+            color: #FFD700;
+        }
+
+        100% {
+            color: #FFA500;
+        }
+    }
+
+    body.dark-mode .card {
+        background-color: var(--color-card-dark);
+        color: #e0e0e0;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    body.dark-mode .card-body,
+    body.dark-mode .card-footer {
+        background-color: var(--color-footer-gray);
+    }
+
+    body.dark-mode .card-title,
+    body.dark-mode .card-price {
+        color: white;
+    }
+
+    body.dark-mode .card-footer ul li i {
+        color: var(--color-red);
+        font-size: 1.2rem;
+    }
+
+    body.dark-mode .card-footer ul li {
+        color: white;
+    }
+
+    .btn-primary.reserve-button {
+        background-color: #ff7f50 !important;
+        color: #fff;
+        border: none;
+        padding: 10px 20px;
+        border-radius: 8px;
+        font-family: 'Roboto', sans-serif;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+        .btn-primary.reserve-button:hover {
+            background-color: #218838 !important; 
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(0, 102, 204, 0.3);
+        }
+
+    .btn-outline-secondary {
+        border-color: var(--color-secondary);
+        color: var(--color-secondary);
+        transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+        .btn-outline-secondary:hover {
+            background-color: var(--color-secondary-hover);
+            color: white;
+            transform: scale(1.05);
+            box-shadow: 0 4px 10px rgba(255, 99, 71, 0.5);
+        }
+
+    .card-footer ul li i {
+        transition: transform 0.3s ease, color 0.3s ease;
+    }
+
+    .card-footer ul li:hover i {
+        color: #FFA500;
+        transform: scale(1.2);
+    }
+
+    #priceFilter {
+        border: 2px solid var(--color-primary);
+        border-radius: 8px;
+        padding: 8px 12px;
+        font-size: 1rem;
+        color: var(--color-dark-gray);
+        transition: border-color 0.3s ease, background-color 0.3s ease;
+    }
+
+        #priceFilter:hover,
+        #priceFilter:focus {
+            border-color: var(--color-primary-hover);
+            background-color: var(--color-light-gray);
+            outline: none;
+        }
+
+    .d-flex.justify-content-center.my-4 label {
+        font-size: 1.1rem;
+        font-weight: bold;
+        color: var(--color-primary);
+        margin-right: 10px;
+    }
+
+    .d-flex.justify-content-center.my-4 {
+        background-color: var(--color-light-gray);
+        padding: 10px;
+        border-radius: 8px;
+        box-shadow: 0px 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+    body.dark-mode #priceFilter {
+        background-color: var(--color-card-dark);
+        color: #e0e0e0;
+        border-color: var(--color-footer-gray);
+    }
+
+        body.dark-mode #priceFilter:hover,
+        body.dark-mode #priceFilter:focus {
+            background-color: var(--color-dark-gray);
+            border-color: var(--color-secondary);
+        }
+        @@keyframes fadeIn {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.chambre-card {
+    display: block; 
+    animation: fadeIn 0.5s ease forwards; 
+}
+
+
+</style>

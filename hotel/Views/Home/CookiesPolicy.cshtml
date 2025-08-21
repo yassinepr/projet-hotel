@@ -1,0 +1,134 @@
+﻿@{
+    ViewBag.Title = "Politique des cookies";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-10">
+            <h2 class="text-center my-4" style="color: #0056b3;">Politique de gestion des cookies</h2>
+
+            <p class="lead text-muted text-center">
+                Cette page explique comment nous utilisons les cookies sur notre site et comment vous pouvez les gérer.
+                Nous utilisons des cookies pour améliorer votre expérience, personnaliser le contenu et analyser le trafic.
+                Vous pouvez accepter ou refuser l'utilisation des cookies via la bannière affichée lors de votre première visite.
+            </p>
+
+            <h3 class="my-4 text-center" style="color: #333;">Quels types de cookies utilisons-nous ?</h3>
+
+            <ul class="list-group mb-4">
+                <li class="list-group-item">
+                    <i class="fas fa-shield-alt"></i>
+                    <strong>Cookies nécessaires :</strong> <span class="text-muted">(Indispensable au bon fonctionnement du site)</span>
+                    <p class="text-muted small mb-0">Ces cookies permettent de naviguer sur le site et d'utiliser ses fonctionnalités.</p>
+                </li>
+                <li class="list-group-item">
+                    <i class="fas fa-chart-line"></i>
+                    <strong>Cookies de performance :</strong> <span class="text-muted">(Améliorent les performances)</span>
+                    <p class="text-muted small mb-0">Ils nous aident à améliorer le site en collectant des informations anonymes sur l'utilisation.</p>
+                </li>
+                <li class="list-group-item">
+                    <i class="fas fa-cog"></i>
+                    <strong>Cookies de fonctionnalité :</strong> <span class="text-muted">(Personnalise votre expérience)</span>
+                    <p class="text-muted small mb-0">Ils permettent de mémoriser vos choix, tels que la langue et le thème du site.</p>
+                </li>
+            </ul>
+
+            <div class="text-center mt-4">
+                <p>
+                    Pour plus d'informations, n'hésitez pas à
+                    <a href="/Home/Contact" class="btn btn-primary btn-lg ml-2">Nous contacter</a>.
+                </p>
+            </div>
+        </div>
+    </div>
+</div>
+
+<style>
+    .container {
+        background-color: #fdfdfd;
+        padding: 50px;
+        border-radius: 10px;
+        box-shadow: 0px 6px 20px rgba(0, 0, 0, 0.1);
+        font-family: 'Arial', sans-serif;
+    }
+
+    h2 {
+        font-weight: bold;
+        color: #8B4513;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        margin-bottom: 30px;
+    }
+
+    h3 {
+        font-weight: bold;
+        color: #8B4513;
+        margin-top: 30px;
+    }
+
+    p.lead {
+        font-size: 1.2rem;
+        color: #666;
+        margin-bottom: 30px;
+    }
+
+    .list-group-item {
+        font-size: 1.1rem;
+        background-color: #fff;
+        border: none;
+        padding: 15px 25px;
+        margin-bottom: 10px;
+        border-radius: 5px;
+        box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.05);
+        display: flex;
+        align-items: center;
+        color: #444;
+        transition: transform 0.3s ease;
+    }
+
+        .list-group-item:hover {
+            transform: translateY(-3px);
+            box-shadow: 0px 4px 15px rgba(0, 0, 0, 0.15);
+        }
+
+        .list-group-item i {
+            margin-right: 15px;
+            color: #FF7F50;
+        }
+
+    .btn-primary {
+        background-color: #FF7F50;
+        border: none;
+        color: #8B4513;
+        font-size: 1rem;
+        padding: 10px 30px;
+        border-radius: 50px;
+        transition: background-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .btn-primary:hover {
+            background-color: #ff6f30;
+            box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+        }
+
+    .btn-lg {
+        font-size: 1.1rem;
+        padding: 12px 35px;
+    }
+
+]    .popover-content {
+        font-size: 0.9rem;
+        color: #555;
+    }
+</style>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+
+<script>
+    document.addEventListener("DOMContentLoaded", function () {
+        const popovers = document.querySelectorAll('[data-bs-toggle="popover"]');
+        popovers.forEach(popover => {
+            new bootstrap.Popover(popover);
+        });
+    });
+</script>

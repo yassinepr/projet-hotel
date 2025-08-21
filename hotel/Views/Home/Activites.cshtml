@@ -1,0 +1,210 @@
+﻿@{
+    ViewBag.Title = "Nos Activités";
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@700&family=Poppins:wght@300;400;700&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        background-color: #fff;
+        color: #333;
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+    }
+
+        body.dark-mode {
+            background-color: #121212;
+            color: #E0E0E0;
+        }
+
+    .header {
+        background: linear-gradient(to right, #003366, #FF7F50);
+        color: #fff;
+        text-align: center;
+        padding: 60px 20px;
+        border-radius: 10px;
+        margin: 20px;
+    }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: bold;
+            margin: 0;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+        }
+
+        .header p {
+            font-size: 1.2rem;
+            margin-top: 10px;
+            color: #f1f1f1;
+        }
+
+    .activities h2 {
+        text-align: center;
+        color: #FF7F50;
+        font-size: 2.5rem;
+        margin-bottom: 15px;
+    }
+
+    .activities p {
+        font-size: 1.2rem;
+        text-align: center;
+        color: #555;
+        margin-bottom: 40px;
+    }
+
+    body.dark-mode .activities p {
+        color: #B0B0B0;
+    }
+
+    .activity-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+        gap: 40px;
+        padding: 20px;
+    }
+
+    .activity-item {
+        background: #f2f2f2;
+        border-radius: 15px;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        padding: 30px 20px;
+        transition: transform 0.4s ease, box-shadow 0.4s ease;
+        position: relative;
+        overflow: hidden;
+    }
+
+    body.dark-mode .activity-item {
+        background: #1E1E1E;
+        box-shadow: 0 10px 20px rgba(0, 0, 0, 0.6);
+    }
+
+    .activity-item:hover {
+        transform: translateY(-10px);
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.2);
+    }
+
+    body.dark-mode .activity-item:hover {
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.8);
+    }
+
+    .activity-item i {
+        font-size: 4rem;
+        color: #FF7F50;
+        margin-bottom: 20px;
+        transition: color 0.4s ease, transform 0.4s ease;
+    }
+
+    .activity-item:hover i {
+        color: #003366;
+        transform: scale(1.2);
+    }
+
+    .activity-item h3 {
+        font-size: 1.8rem;
+        color: #003366;
+        margin-bottom: 20px;
+        font-weight: bold;
+    }
+
+    body.dark-mode .activity-item h3 {
+        color: #E0E0E0;
+    }
+
+    .activity-item p {
+        font-size: 1.1rem;
+        color: #777;
+        margin-bottom: 20px;
+    }
+
+    body.dark-mode .activity-item p {
+        color: #B0B0B0;
+    }
+
+    .activity-item a {
+        display: inline-block;
+        padding: 12px 30px;
+        font-size: 1rem;
+        color: #fff;
+        background-color: #FF7F50;
+        border-radius: 30px;
+        text-decoration: none;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+        .activity-item a:hover {
+            background-color: #003366;
+            transform: translateY(-5px);
+        }
+
+    .activities img {
+        max-width: 100%;
+        height: auto;
+        border-radius: 20px;
+        margin-top: 50px;
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.15);
+        transition: transform 0.4s ease;
+    }
+
+        .activities img:hover {
+            transform: scale(1.05);
+        }
+
+    body.dark-mode .activities img {
+        box-shadow: 0 15px 30px rgba(0, 0, 0, 0.6);
+    }
+</style>
+
+<div class="header">
+    <h1>Nos Activités</h1>
+    <p>Découvrez des expériences uniques pour rendre votre séjour inoubliable</p>
+</div>
+
+<div class="container">
+    <section class="activities">
+        <h2>Découvrez nos activités exclusives</h2>
+        <p>Nous offrons une sélection d'activités pour que votre séjour soit aussi mémorable que relaxant :</p>
+
+        <div class="activity-grid">
+            <div class="activity-item">
+                <i class="fas fa-hiking"></i>
+                <h3>Randonnée en montagne</h3>
+                <p>Parcourez nos sentiers pour une aventure dans la nature inoubliable.</p>
+                <a href="@Url.Action("Randonnee", "Home")">Voir plus</a>
+            </div>
+
+            <div class="activity-item">
+                <i class="fas fa-spa"></i>
+                <h3>Spa et bien-être</h3>
+                <p>Offrez-vous une pause dans notre spa pour une détente complète.</p>
+                <a href="@Url.Action("Spa", "Home")">Voir plus</a>
+            </div>
+
+            <div class="activity-item">
+                <i class="fas fa-child"></i>
+                <h3>Cours de yoga</h3>
+                <p>Rééquilibrez votre esprit et votre corps avec nos séances de yoga.</p>
+                <a href="@Url.Action("Yoga", "Home")">Voir plus</a>
+            </div>
+
+            <div class="activity-item">
+                <i class="fas fa-water"></i>
+                <h3>Activités nautiques</h3>
+                <p>Profitez d'activités nautiques excitantes comme le kayak et la plongée.</p>
+                <a href="@Url.Action("ActivitesNautiques", "Home")">Voir plus</a>
+            </div>
+
+            <div class="activity-item">
+                <i class="fas fa-utensils"></i>
+                <h3>Dîners gastronomiques</h3>
+                <p>Découvrez des expériences culinaires raffinées avec nos chefs étoilés.</p>
+                <a href="@Url.Action("Diners", "Home")">Voir plus</a>
+            </div>
+        </div>
+
+    </section>
+</div>

@@ -1,0 +1,186 @@
+﻿@model hotel.Models.Chambre
+
+<style>
+    :root {
+        --color-light-gray: #f9f9f9;
+        --color-dark-gray: #2c2c2c;
+        --color-white: #ffffff;
+        --color-text-dark: #333333;
+        --color-primary: #007bff;
+        --color-accent: #ff9800;
+    }
+
+    .container {
+        margin-top: 30px;
+        font-family: 'Roboto', sans-serif;
+    }
+
+    h2 {
+        font-size: 2.5rem;
+        color: var(--color-primary);
+        text-align: center;
+        margin-bottom: 20px;
+    }
+
+    .details {
+        background-color: var(--color-light-gray);
+        padding: 20px;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+        margin-top: 20px;
+    }
+
+        .details p {
+            font-size: 1.2rem;
+            color: var(--color-text-dark);
+            line-height: 1.6;
+        }
+
+        .details img {
+            max-width: 100%;
+            max-height: 400px;
+            object-fit: cover;
+            border-radius: 10px;
+            box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+            transition: transform 0.3s ease;
+        }
+
+            .details img:hover {
+                transform: scale(1.05);
+            }
+
+    .icons-section {
+        margin-top: 20px;
+        display: flex;
+        justify-content: space-around;
+        font-size: 1.2rem;
+        flex-wrap: wrap;
+    }
+
+    .icon {
+        text-align: center;
+        flex: 1 1 150px;
+        margin: 10px;
+    }
+
+        .icon i {
+            font-size: 2.5rem;
+            color: var(--color-primary);
+            margin-bottom: 8px;
+            transition: color 0.3s ease;
+        }
+
+            .icon i:hover {
+                color: var(--color-accent);
+            }
+
+        .icon p {
+            font-size: 0.9rem;
+            color: var(--color-text-dark);
+        }
+
+    .explanation-section {
+        margin-top: 30px;
+        padding: 20px;
+        background-color: #f0f0f0;
+        border-radius: 10px;
+        box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+    }
+
+        .explanation-section h3 {
+            font-size: 1.8rem;
+            color: var(--color-primary);
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        .explanation-section p {
+            font-size: 1rem;
+            color: #555;
+            line-height: 1.6;
+        }
+
+    .btn-warning {
+        background-color: var(--color-accent);
+        border: none;
+        padding: 10px 20px;
+        font-size: 1.2rem;
+        color: #fff;
+        display: block;
+        width: fit-content;
+        margin: 30px auto 0;
+        border-radius: 5px;
+        text-decoration: none;
+        font-weight: bold;
+        transition: background-color 0.3s ease, transform 0.3s ease;
+    }
+
+        .btn-warning:hover {
+            background-color: #e68a00;
+            transform: scale(1.05);
+        }
+
+    body.dark-mode .details,
+    body.dark-mode .explanation-section {
+        background-color: var(--color-dark-gray);
+        color: var(--color-white);
+        box-shadow: 0 0 10px rgba(255, 255, 255, 0.1);
+    }
+
+        body.dark-mode .icon p,
+        body.dark-mode .explanation-section p {
+            color: var(--color-white);
+        }
+</style>
+
+<div class="container">
+    <h2>@Model.Nom</h2>
+    <img src="@Url.Content("~/" + Model.ImageUrl)" alt="@Model.Nom" class="img-fluid">
+    <div class="details mt-4" data-aos="fade-up">
+        <p><strong>Description :</strong> @Model.Description</p>
+        <p><strong>Prix :</strong> @Model.Prix $/nuit</p>
+        <div class="icons-section">
+            <div class="icon">
+                <i class="fas fa-wifi" data-aos="zoom-in" data-aos-delay="100"></i>
+                <p>Wi-Fi gratuit</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-swimming-pool" data-aos="zoom-in" data-aos-delay="200"></i>
+                <p>Piscine</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-utensils" data-aos="zoom-in" data-aos-delay="300"></i>
+                <p>Restaurant</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-parking" data-aos="zoom-in" data-aos-delay="400"></i>
+                <p>Parking sécurisé</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-tv" data-aos="zoom-in" data-aos-delay="500"></i>
+                <p>Télévision câblée</p>
+            </div>
+            <div class="icon">
+                <i class="fas fa-wind" data-aos="zoom-in" data-aos-delay="600"></i>
+                <p>Climatisation</p>
+            </div>
+        </div>
+        <div class="explanation-section" data-aos="fade-up">
+            <h3>Services et Équipements</h3>
+            <p><strong>Wi-Fi gratuit :</strong> Restez connecté pendant tout votre séjour grâce à notre réseau Wi-Fi rapide et gratuit.</p>
+            <p><strong>Piscine :</strong> Détendez-vous dans notre magnifique piscine extérieure, idéale pour se rafraîchir après une journée bien remplie.</p>
+            <p><strong>Restaurant :</strong> Savourez des repas délicieux dans notre restaurant sur place. Notre chef propose une cuisine locale et internationale.</p>
+            <p><strong>Parking sécurisé :</strong> Nous offrons un parking sécurisé avec surveillance 24h/24.</p>
+            <p><strong>Télévision câblée :</strong> Profitez de vos chaînes préférées grâce à la télévision câblée.</p>
+            <p><strong>Climatisation :</strong> Nos chambres sont équipées de climatisation pour un confort optimal.</p>
+        </div>
+        <a href="@Url.Action("Reservation", "Home", new { id = Model.Id })" class="btn btn-warning" data-aos="zoom-in"><i class="fas fa-calendar-check"></i> Réserver</a>
+    </div>
+</div>
+
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init();
+</script>
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">

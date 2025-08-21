@@ -1,0 +1,182 @@
+﻿@{
+    ViewBag.Title = "Randonnée en montagne";
+}
+
+<div class="container mt-5">
+    <header class="text-center">
+        <h1>@ViewBag.Title</h1>
+        <p>Vivez l'expérience d'une aventure naturelle inoubliable</p>
+    </header>
+
+    <section class="content-section" data-aos="fade-up">
+        <h2><i class="fas fa-mountain"></i> Pourquoi choisir notre randonnée ?</h2>
+        <p>Explorez les paysages époustouflants de la montagne avec nos randonnées guidées. Que vous soyez débutant ou expert, nous proposons des parcours adaptés à tous les niveaux. Profitez de l'air pur, de la nature et des vues spectaculaires.</p>
+        <img src="~/Content/images/1.jpg" alt="Randonnée en montagne" class="img-fluid">
+    </section>
+
+    <section class="content-section" data-aos="fade-up">
+        <h2><i class="fas fa-video"></i> Vidéo : Une aventure en images</h2>
+        <p>Découvrez un aperçu de l'incroyable aventure qui vous attend lors de nos randonnées en montagne. Regardez la vidéo et laissez-vous inspirer par la beauté de la nature.</p>
+        <div class="video-container">
+            <iframe src="https://www.youtube.com/embed/fkVnR2KRnSw" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </section>
+
+    <section class="content-section" data-aos="fade-up">
+        <h2><i class="fas fa-heart"></i> Les avantages de nos randonnées</h2>
+        <div class="row text-center">
+            <div class="col-md-4">
+                <i class="fas fa-leaf fa-3x icon-green"></i>
+                <h4>Nature Pure</h4>
+                <p>Profitez de l'air frais, des paysages naturels et d'une pause loin du stress quotidien.</p>
+            </div>
+            <div class="col-md-4">
+                <i class="fas fa-walking fa-3x icon-blue"></i>
+                <h4>Exercice Physique</h4>
+                <p>Une activité physique complète, idéale pour rester en forme tout en admirant le décor.</p>
+            </div>
+            <div class="col-md-4">
+                <i class="fas fa-camera-retro fa-3x icon-orange"></i>
+                <h4>Souvenirs Inoubliables</h4>
+                <p>Capturez des moments magiques pour des souvenirs qui dureront toute une vie.</p>
+            </div>
+        </div>
+    </section>
+
+    <div class="text-center mt-4">
+        <a href="#" class="btn-primary">Réserver Maintenant</a>
+    </div>
+</div>
+
+<style>
+    body {
+        font-family: 'Roboto', sans-serif;
+        background-color: #f8f9fa;
+        color: #333;
+    }
+
+        body.dark-mode {
+            background-color: #121212;
+            color: #E0E0E0;
+        }
+
+    header h1 {
+        font-size: 2.5rem;
+        color: #2c3e50;
+        font-weight: bold;
+    }
+
+    header p {
+        color: #555;
+        font-size: 1.2rem;
+        margin-top: -10px;
+        margin-bottom: 30px;
+    }
+
+    body.dark-mode header h1 {
+        color: #FF7F50;
+    }
+
+    .content-section {
+        background-color: #f9f9f9;
+        padding: 30px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+        margin-bottom: 30px;
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+
+    body.dark-mode .content-section {
+        background-color: #1E1E1E;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+    }
+
+    .content-section h2 {
+        font-size: 1.8rem;
+        color: #3498db;
+    }
+
+    body.dark-mode .content-section h2 {
+        color: #FF7F50;
+    }
+
+    .content-section p {
+        font-size: 1.1rem;
+        color: #333;
+    }
+
+    body.dark-mode .content-section p {
+        color: #b0b0b0;
+    }
+
+    .icon-green {
+        color: #27ae60;
+    }
+
+    .icon-blue {
+        color: #3498db;
+    }
+
+    .icon-orange {
+        color: #e67e22;
+    }
+
+    .img-fluid {
+        max-width: 100%;
+        height: auto;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        margin-top: 20px;
+    }
+
+    .video-container {
+        position: relative;
+        padding-bottom: 56.25%;
+        height: 0;
+        overflow: hidden;
+        max-width: 100%;
+        background-color: #000;
+        border-radius: 10px;
+    }
+
+        .video-container iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border-radius: 10px;
+        }
+
+    .btn-primary {
+        background-color: #e67e22;
+        color: #fff;
+        padding: 12px 24px;
+        border-radius: 5px;
+        font-size: 1.1rem;
+        text-decoration: none;
+        transition: background-color 0.3s ease;
+    }
+
+        .btn-primary:hover {
+            background-color: #d35400;
+        }
+
+    body.dark-mode .btn-primary {
+        background-color: #FF7F50;
+        color: #121212;
+    }
+
+        body.dark-mode .btn-primary:hover {
+            background-color: #FF5722;
+        }
+</style>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+    AOS.init();
+</script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">

@@ -1,0 +1,224 @@
+﻿@model IEnumerable<hotel.Models.Message>
+
+@{
+    ViewBag.Title = "Boîte de réception";
+}
+
+<h2 class="page-title">📬 Boîte de réception</h2>
+
+@if (Model != null && Model.Any())
+{
+    <div class="message-container">
+        @foreach (var message in Model)
+        {
+            <div class="message-card">
+                <div class="message-header">
+                    <h4 class="message-subject">@message.Subject</h4>
+                    <span class="message-date">@message.DateSent.ToString("dd/MM/yyyy HH:mm")</span>
+                </div>
+                <p class="message-body">@message.Body</p>
+                <div class="message-actions">
+                    @using (Html.BeginForm("DeleteMessage", "Account", FormMethod.Post, new { @class = "delete-form" }))
+                    {
+                        @Html.AntiForgeryToken()
+                        @Html.Hidden("id", message.Id)
+                        <button type="button" class="btn btn-danger deleteButton" title="Supprimer">
+                            <i class="fas fa-trash-alt"></i> Supprimer
+                        </button>
+                    }
+
+                    @if (message.Subject == "Confirmation de votre réservation")
+                    {
+                        <button class="btn btn-primary downloadButton" data-message-id="@message.Id" title="Télécharger PDF">
+                            <i class="fas fa-file-download"></i> PDF
+                        </button>
+                    }
+                </div>
+            </div>
+        }
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+    <script type="text/javascript">
+        document.querySelectorAll('.deleteButton').forEach(function(button) {
+            button.addEventListener('click', function () {
+                Swal.fire({
+                    title: 'Êtes-vous sûr ?',
+                    text: "Cette action est irréversible!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Oui, supprimer!',
+                    cancelButtonText: 'Annuler'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        this.closest('form').submit();
+                    }
+                });
+            });
+        });
+
+        document.querySelectorAll('.downloadButton').forEach(function(button) {
+            button.addEventListener('click', function (event) {
+                event.preventDefault();
+                var messageId = this.getAttribute('data-message-id');
+                Swal.fire({
+                    title: 'Voulez-vous vraiment télécharger ce fichier ?',
+                    icon: 'question',
+                    showCancelButton: true,
+                    confirmButtonColor: '#3085d6',
+                    cancelButtonColor: '#d33',
+                    confirmButtonText: 'Oui, télécharger!',
+                    cancelButtonText: 'Annuler'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        window.location.href = '@Url.Action("DownloadConfirmation", "Account")' + '?id=' + messageId;
+                    }
+                });
+            });
+        });
+    </script>
+}
+else
+{
+    <p class="no-messages">Aucun message n'a été reçu.</p>
+}
+
+<style>
+    .page-title {
+        font-size: 2rem;
+        color: #333;
+        font-weight: bold;
+        text-align: center;
+        margin-top: 20px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+    }
+
+    .message-container {
+        display: flex;
+        flex-direction: column;
+        gap: 20px;
+        margin-top: 20px;
+    }
+
+    .message-card {
+        background-color: #fff;
+        border-radius: 8px;
+        padding: 20px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        position: relative;
+    }
+
+    .message-header {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        margin-bottom: 10px;
+    }
+
+    .message-subject {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: #333;
+    }
+
+    .message-date {
+        font-size: 0.9rem;
+        color: #888;
+    }
+
+    .message-body {
+        font-size: 1rem;
+        color: #555;
+        margin-bottom: 20px;
+    }
+
+    .message-actions {
+        display: flex;
+        gap: 10px;
+    }
+
+    .btn {
+        border-radius: 20px;
+        padding: 8px 16px;
+        font-size: 0.9rem;
+        font-weight: 600;
+        display: inline-flex;
+        align-items: center;
+        transition: all 0.3s ease;
+        text-transform: uppercase;
+    }
+
+    .btn-danger {
+        background-color: #ff4d4f;
+        color: #fff;
+        border: none;
+        margin-right: 5px;
+    }
+
+        .btn-danger:hover {
+            background-color: #d9363e;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(255, 77, 79, 0.4);
+        }
+
+    .btn-primary {
+        background-color: #4b7bec;
+        color: #fff;
+        border: none;
+    }
+
+        .btn-primary:hover {
+            background-color: #3867d6;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 8px rgba(75, 123, 236, 0.4);
+        }
+
+    .no-messages {
+        font-size: 1.1rem;
+        color: #666;
+        text-align: center;
+        margin-top: 20px;
+        font-style: italic;
+    }
+
+    body.dark-mode {
+        background-color: #121212;
+        color: #e0e0e0;
+    }
+
+        body.dark-mode .message-card {
+            background-color: #1e1e1e;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
+        }
+
+        body.dark-mode .message-subject {
+            color: #e0e0e0;
+        }
+
+        body.dark-mode .message-date {
+            color: #aaa;
+        }
+
+        body.dark-mode .message-body {
+            color: #ccc;
+        }
+
+        body.dark-mode .btn-danger {
+            background-color: #c0392b;
+        }
+
+            body.dark-mode .btn-danger:hover {
+                background-color: #a93226;
+            }
+
+        body.dark-mode .btn-primary {
+            background-color: #2d98da;
+        }
+
+            body.dark-mode .btn-primary:hover {
+                background-color: #227093;
+            }
+</style>

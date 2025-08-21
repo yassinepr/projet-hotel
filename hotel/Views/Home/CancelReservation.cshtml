@@ -1,0 +1,70 @@
+﻿@model hotel.Models.Reservations
+
+<h2 class="text-center my-4">Annulation de Réservation</h2>
+
+<div class="card reservation-card shadow-sm mx-auto" style="max-width: 600px;">
+    <div class="card-body">
+        <h5 class="card-title">
+            <i class="fas fa-bed"></i> Chambre: @(Model.Chambre?.Nom ?? "Chambre non disponible")
+        </h5>
+        <p class="card-text"><strong><i class="fas fa-user"></i> Client:</strong> @Model.NomClient @Model.PrenomClient</p>
+        <p class="card-text"><strong><i class="fas fa-calendar-alt"></i> Date de Début:</strong> @Model.DateDebut.ToString("dd/MM/yyyy")</p>
+        <p class="card-text"><strong><i class="fas fa-calendar-alt"></i> Date de Fin:</strong> @Model.DateFin.ToString("dd/MM/yyyy")</p>
+        <p class="card-text"><strong><i class="fas fa-dollar-sign"></i> Prix Total:</strong> @((Model.PrixTotal * 1.15m).ToString("C"))</p>
+
+        <div class="alert alert-warning text-center my-4">
+            Êtes-vous sûr de vouloir annuler cette réservation ? Cette action est irréversible.
+        </div>
+
+        @using (Html.BeginForm("ConfirmCancelReservation", "Home", new { id = Model.Id }, FormMethod.Post))
+        {
+            @Html.AntiForgeryToken()
+            <div class="d-flex justify-content-center">
+                <button type="submit" class="btn btn-danger">
+                    <i class="fas fa-ban"></i> Confirmer l'Annulation
+                </button>
+            </div>
+        }
+    </div>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+
+<style>
+    .reservation-card {
+        border: none;
+        border-radius: 10px;
+        background-color: #f8f9fa;
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+
+        .reservation-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+        }
+
+    .card-title {
+        font-size: 1.25rem;
+        font-weight: bold;
+        color: #343a40;
+    }
+
+    .card-text {
+        font-size: 0.9rem;
+        color: #6c757d;
+    }
+
+    .btn-danger {
+        border-radius: 20px;
+        font-weight: 500;
+    }
+
+    .btn i {
+        margin-right: 4px;
+    }
+
+    h2 {
+        font-weight: 700;
+        color: #495057;
+    }
+</style>

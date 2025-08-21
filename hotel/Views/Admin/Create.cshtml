@@ -1,0 +1,157 @@
+﻿@model hotel.Models.ChambreViewModel
+@{
+    Layout = ViewBag.Layout;
+}
+
+<h2 class="page-title"><i class="fas fa-plus-circle"></i> Créer une nouvelle chambre</h2>
+
+@using (Html.BeginForm(null, null, FormMethod.Post, new { enctype = "multipart/form-data" }))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h4><i class="fas fa-bed"></i> Informations sur la Chambre</h4>
+        <hr />
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Nom, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-tag"></i></span>
+                    </div>
+                    @Html.EditorFor(model => model.Nom, new { htmlAttributes = new { @class = "form-control" } })
+                </div>
+                @Html.ValidationMessageFor(model => model.Nom, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Description, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-align-left"></i></span>
+                    </div>
+                    @Html.TextAreaFor(model => model.Description, new { @class = "form-control" })
+                </div>
+                @Html.ValidationMessageFor(model => model.Description, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Prix, htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-dollar-sign"></i></span>
+                    </div>
+                    @Html.EditorFor(model => model.Prix, new { htmlAttributes = new { @class = "form-control" } })
+                </div>
+                @Html.ValidationMessageFor(model => model.Prix, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.ImageFile, "Télécharger une image", htmlAttributes: new { @class = "control-label col-md-2" })
+            <div class="col-md-10">
+                <div class="input-group">
+                    <div class="input-group-prepend">
+                        <span class="input-group-text"><i class="fas fa-upload"></i></span>
+                    </div>
+                    <input type="file" name="ImageFile" class="form-control file-input" />
+                </div>
+                @Html.ValidationMessageFor(model => model.ImageFile, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <button type="submit" class="btn btn-primary submit-btn">
+                    <i class="fas fa-check-circle"></i> Créer
+                </button>
+            </div>
+        </div>
+    </div>
+}
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+
+<style>
+    .page-title {
+        color: #333;
+        font-weight: bold;
+        font-size: 1.8rem;
+        text-align: center;
+        margin-bottom: 1.5rem;
+    }
+
+    .form-horizontal {
+        animation: fadeIn 0.6s ease;
+    }
+
+    .input-group {
+        margin-bottom: 1rem;
+        border-radius: 5px;
+        overflow: hidden;
+    }
+    .input-group-prepend .input-group-text {
+        background-color: #f1f1f1;
+        border: none;
+    }
+    .form-control {
+        border-radius: 0;
+    }
+    .file-input {
+        padding: 5px;
+    }
+
+    .submit-btn {
+        font-weight: bold;
+        padding: 8px 20px;
+        transition: background-color 0.3s ease, transform 0.2s ease;
+    }
+    .submit-btn:hover {
+        background-color: #007bff;
+        color: #fff;
+        transform: translateY(-3px);
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.2);
+    }
+
+    body.dark-mode {
+        background-color: #121212;
+        color: #e0e0e0;
+    }
+    .dark-mode .page-title,
+    .dark-mode .input-group-text,
+    .dark-mode .form-control,
+    .dark-mode .file-input,
+    .dark-mode .submit-btn {
+        color: #ffffff;
+        background-color: #333333;
+        border: 1px solid #555555;
+    }
+    .dark-mode .form-group label {
+        color: #e0e0e0;
+    }
+    .dark-mode .submit-btn:hover {
+        background-color: #0056b3;
+    }
+
+    @@keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+    }
+</style>
+
+<script>
+    document.addEventListener("DOMContentLoaded", function() {
+        const submitBtn = document.querySelector(".submit-btn");
+        submitBtn.addEventListener("mouseover", function() {
+            submitBtn.style.transform = "scale(1.05)";
+        });
+        submitBtn.addEventListener("mouseleave", function() {
+            submitBtn.style.transform = "scale(1)";
+        });
+    });
+</script>

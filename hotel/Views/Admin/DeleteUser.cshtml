@@ -1,0 +1,32 @@
+﻿@model hotel.Models.User
+@{
+    ViewBag.Title = "Supprimer Utilisateur";
+    Layout = ViewBag.Layout;
+}
+
+<h2><i class="fas fa-trash-alt"></i> Supprimer l'utilisateur</h2>
+
+<h3><i class="fas fa-exclamation-triangle"></i> Êtes-vous sûr de vouloir supprimer cet utilisateur ?</h3>
+<div>
+    <h4><i class="fas fa-user"></i> @Model.Nom</h4>
+    <hr />
+    <dl class="dl-horizontal">
+        <dt><i class="fas fa-envelope"></i> Email :</dt>
+        <dd>@Model.Email</dd>
+
+        <dt><i class="fas fa-user-tag"></i> Rôle :</dt>
+        <dd>@Model.Role</dd>
+    </dl>
+
+    @using (Html.BeginForm("DeleteUser", "Admin", new { id = Model.Id }, FormMethod.Post))
+    {
+        @Html.AntiForgeryToken()
+        <button type="submit" class="btn btn-danger">
+            <i class="fas fa-trash"></i> Supprimer
+        </button>
+        @: |
+        <a href="@Url.Action("Users", "Admin")" class="btn btn-secondary">
+            <i class="fas fa-undo-alt"></i> Annuler
+        </a>
+    }
+</div>

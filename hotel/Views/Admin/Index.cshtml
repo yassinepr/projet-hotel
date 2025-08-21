@@ -1,0 +1,294 @@
+﻿@model IEnumerable<hotel.Models.ChambreViewModel>
+@{
+    Layout = ViewBag.Layout;
+}
+
+<h2 class="page-title"><i class="fas fa-bed"></i> Chambres Disponibles (Admin)</h2>
+
+<div class="search-and-filter mb-3">
+    <form method="get" action="@Url.Action("Index", "Admin")" class="d-flex align-items-center gap-2">
+        <div class="input-group" style="width: 300px;">
+            <span class="input-group-text"><i class="fas fa-search"></i></span>
+            <input type="text" name="searchTerm" class="form-control" placeholder="Rechercher une chambre...">
+        </div>
+        <div class="input-group" style="width: 200px;">
+            <label class="input-group-text"><i class="fas fa-sort"></i></label>
+            <select name="sortBy" class="form-select">
+                <option value="name">Nom</option>
+                <option value="price">Prix</option>
+                <option value="accommodation">Accommodation</option>
+            </select>
+        </div>
+        <button type="submit" class="btn btn-secondary d-flex align-items-center gap-2">
+            <i class="fas fa-filter"></i> Filtrer
+        </button>
+    </form>
+</div>
+
+<p>
+    <a href="@Url.Action("Create", "Admin")" class="btn btn-primary btn-add-room d-flex align-items-center gap-2">
+        <i class="fas fa-plus-circle"></i> Ajouter une nouvelle chambre
+    </a>
+</p>
+
+<div class="table-responsive">
+    <table class="table chambre-table">
+        <thead>
+            <tr class="text-center">
+                <th><i class="fas fa-id-badge"></i> Id</th>
+                <th><i class="fas fa-door-open"></i> Room</th>
+                <th><i class="fas fa-image"></i> Picture</th>
+                <th><i class="fas fa-info-circle"></i> Accommodation</th>
+                <th><i class="fas fa-dollar-sign"></i> Price</th>
+                <th><i class="fas fa-cogs"></i> Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr class="text-center align-middle">
+                    <td>@item.Id</td>
+                    <td>@item.Nom</td>
+                    <td>
+                        @if (!string.IsNullOrEmpty(item.ImageUrl))
+                        {
+                            <img src="@Url.Content(item.ImageUrl)" alt="Room Image" class="room-image" onclick="openModal('@Url.Content(item.ImageUrl)')" />
+                        }
+                        else
+                        {
+                            <span class="text-muted">No Image</span>
+                        }
+                    </td>
+                    <td>@item.Description</td>
+                    <td>@item.Prix.ToString("C")</td>
+                    <td>
+                        <a href="@Url.Action("Edit", new { id = item.Id })" class="btn btn-outline-warning btn-sm me-2 d-flex align-items-center gap-1" title="Modifier la chambre">
+                            <i class="fas fa-edit"></i> Modifier
+                        </a>
+                        <a href="@Url.Action("Delete", new { id = item.Id })" class="btn btn-outline-danger btn-sm d-flex align-items-center gap-1" title="Supprimer la chambre">
+                            <i class="fas fa-trash"></i> Supprimer
+                        </a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
+
+<div class="pagination mt-3 d-flex justify-content-center gap-2">
+    <button class="btn btn-outline-primary btn-sm">Précédent</button>
+    <button class="btn btn-outline-primary btn-sm">Suivant</button>
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+
+<style>
+    .page-title {
+        color: #333;
+        font-weight: bold;
+        font-size: 1.8rem;
+        text-align: center;
+        margin-bottom: 1rem;
+    }
+
+    .btn-add-room {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.5rem;
+        font-weight: bold;
+        font-size: 1rem;
+        margin-bottom: 1rem;
+        float: right;
+    }
+
+    .search-and-filter .input-group-text {
+        background-color: #333;
+        color: #fff;
+    }
+
+    .btn-secondary {
+        display: flex;
+        align-items: center;
+        gap: 0.5rem;
+    }
+
+    .pagination button {
+        display: inline-flex;
+        align-items: center;
+        gap: 0.3rem;
+    }
+
+    .chambre-table {
+        background-color: #f9f9f9;
+        color: #333;
+        border-radius: 8px;
+        border: 1px solid #ddd;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    }
+
+        .chambre-table th {
+            background-color: #e9ecef;
+            color: #333;
+            font-weight: bold;
+            border-bottom: 2px solid #ddd;
+            padding: 10px;
+        }
+
+        .chambre-table td {
+            background-color: #ffffff;
+            color: #333;
+        }
+
+        .chambre-table tbody tr:hover {
+            background-color: #f1f1f1;
+            transition: background-color 0.3s;
+        }
+
+    .room-image {
+        width: 80px;
+        height: 80px;
+        object-fit: cover;
+        border-radius: 5px;
+        cursor: pointer;
+        box-shadow: 0 2px 4px rgba(0, 0, 0, 0.2);
+        border: 1px solid #ddd;
+    }
+
+    .btn-outline-warning {
+        border: 1px solid #ffc107;
+        color: #ffc107;
+    }
+
+        .btn-outline-warning:hover {
+            background-color: #ffc107;
+            color: #fff;
+        }
+
+    .btn-outline-danger {
+        border: 1px solid #dc3545;
+        color: #dc3545;
+    }
+
+        .btn-outline-danger:hover {
+            background-color: #dc3545;
+            color: #fff;
+        }
+
+    .modal {
+        display: none;
+        position: fixed;
+        z-index: 1000;
+        left: 0;
+        top: 0;
+        width: 100%;
+        height: 100%;
+        overflow: auto;
+        background-color: rgba(0, 0, 0, 0.8);
+    }
+
+    .modal-content {
+        margin: auto;
+        display: block;
+        width: 80%;
+        max-width: 700px;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5);
+        transition: opacity 0.5s ease;
+        opacity: 0;
+    }
+
+    .modal.show .modal-content {
+        opacity: 1;
+    }
+
+    .close {
+        position: absolute;
+        top: 20px;
+        right: 35px;
+        color: #ffffff;
+        font-size: 40px;
+        font-weight: bold;
+        cursor: pointer;
+    }
+
+        .close:hover, .close:focus {
+            color: #cccccc;
+            text-decoration: none;
+            cursor: pointer;
+        }
+
+    body.dark-mode {
+        background-color: #121212;
+        color: #e0e0e0;
+    }
+
+    .dark-mode .page-title {
+        color: #ffffff;
+    }
+
+    .dark-mode .chambre-table {
+        background-color: #1e1e1e;
+        color: #e0e0e0;
+        border-color: #333;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.4);
+    }
+
+        .dark-mode .chambre-table th {
+            background-color: #333333;
+            color: #e0e0e0;
+        }
+
+        .dark-mode .chambre-table td {
+            background-color: #2b2b2b;
+            color: #e0e0e0;
+        }
+
+        .dark-mode .chambre-table tbody tr:hover {
+            background-color: #444444;
+        }
+
+    .dark-mode .btn-outline-warning {
+        border-color: #ffc107;
+        color: #ffc107;
+    }
+
+        .dark-mode .btn-outline-warning:hover {
+            background-color: #ffc107;
+            color: #ffffff;
+        }
+
+    .dark-mode .btn-outline-danger {
+        border-color: #dc3545;
+        color: #dc3545;
+    }
+
+        .dark-mode .btn-outline-danger:hover {
+            background-color: #dc3545;
+            color: #ffffff;
+        }
+
+    .dark-mode .room-image {
+        border-color: #444444;
+    }
+</style>
+
+<div id="myModal" class="modal">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img class="modal-content" id="imgModal">
+</div>
+
+<script>
+    function openModal(imageSrc) {
+        var modal = document.getElementById("myModal");
+        var modalImg = document.getElementById("imgModal");
+        modal.style.display = "block";
+        modal.classList.add("show");
+        modalImg.src = imageSrc;
+    }
+
+    function closeModal() {
+        var modal = document.getElementById("myModal");
+        modal.classList.remove("show");
+        setTimeout(() => { modal.style.display = "none"; }, 500);
+    }
+</script>

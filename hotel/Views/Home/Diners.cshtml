@@ -1,0 +1,166 @@
+﻿@{
+    ViewBag.Title = "Dîners Gastronomiques";
+}
+
+<style>
+    body {
+        font-family: 'Roboto', sans-serif;
+        background-color: #f8f9fa;
+        color: #333;
+    }
+
+        body.dark-mode {
+            background-color: #121212;
+            color: #e0e0e0;
+        }
+
+    .container {
+        margin-top: 50px;
+    }
+
+    header h1 {
+        text-align: center;
+        color: #d35400;
+        font-size: 2.8rem;
+        font-weight: bold;
+        margin-bottom: 20px;
+    }
+
+    body.dark-mode header h1 {
+        color: #e67e22;
+    }
+
+    .dinner-section {
+        background-color: #f9f9f9;
+        padding: 40px;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        text-align: center;
+        margin-bottom: 30px;
+        transition: background-color 0.3s ease;
+    }
+
+    body.dark-mode .dinner-section {
+        background-color: #1e1e1e;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .dinner-section h2 {
+        font-size: 2rem;
+        color: #e67e22;
+        margin-bottom: 15px;
+    }
+
+    body.dark-mode .dinner-section h2 {
+        color: #f39c12;
+    }
+
+    .dinner-section p {
+        font-size: 1.2rem;
+        color: #555;
+        line-height: 1.6;
+        margin-bottom: 20px;
+    }
+
+    body.dark-mode .dinner-section p {
+        color: #b0b0b0;
+    }
+
+    .dinner-section ul {
+        list-style-type: none;
+        padding: 0;
+        font-size: 1.1rem;
+        margin: 20px 0;
+    }
+
+        .dinner-section ul li {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin-bottom: 15px;
+            color: #333;
+        }
+
+            .dinner-section ul li i {
+                color: #d35400;
+                margin-right: 10px;
+                font-size: 1.5rem;
+            }
+
+    body.dark-mode .dinner-section ul li {
+        color: #e0e0e0;
+    }
+
+    .img-fluid {
+        max-width: 100%;
+        height: auto;
+        border-radius: 10px;
+        margin-top: 20px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.15);
+        transition: transform 0.3s ease;
+    }
+
+        .img-fluid:hover {
+            transform: scale(1.05);
+        }
+
+    .video-container {
+        position: relative;
+        padding-bottom: 56.25%;
+        height: 0;
+        overflow: hidden;
+        border-radius: 10px;
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+        margin-top: 20px;
+        transition: box-shadow 0.3s ease;
+    }
+
+    body.dark-mode .video-container {
+        box-shadow: 0 0 15px rgba(0, 0, 0, 0.5);
+    }
+
+    .video-container iframe {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        border-radius: 10px;
+    }
+
+    .video-container:hover {
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.2);
+    }
+</style>
+
+<div class="container">
+    <header>
+        <h1>Dîners Gastronomiques</h1>
+    </header>
+
+    <section class="dinner-section" data-aos="fade-up">
+        <h2><i class="fas fa-utensils"></i> Profitez de nos dîners gastronomiques</h2>
+        <p>Savourez des plats préparés par nos chefs étoilés dans un cadre raffiné et convivial, idéal pour les amateurs de cuisine.</p>
+        <ul>
+            <li><i class="fas fa-clipboard-list"></i> Menu dégustation</li>
+            <li><i class="fas fa-sun"></i> Ambiance élégante et vue sur la mer</li>
+        </ul>
+        <img src="~/Content/images/5.jpg" alt="Dîners Gastronomiques" class="img-fluid" data-aos="zoom-in" />
+    </section>
+
+    <section class="dinner-section" data-aos="fade-up">
+        <h2><i class="fas fa-video"></i> Vidéo : Un aperçu de nos dîners</h2>
+        <p>Découvrez l'expérience gastronomique unique que nous vous offrons lors de vos séjours, où chaque repas devient une fête des sens.</p>
+        <div class="video-container" data-aos="zoom-in">
+            <iframe src="https://www.youtube.com/embed/zlK-IuMA-44?autoplay=1&mute=1" frameborder="0" allow="accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+        </div>
+    </section>
+</div>
+
+<link href="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.css" rel="stylesheet">
+<script src="https://cdn.jsdelivr.net/npm/aos@2.3.1/dist/aos.js"></script>
+<script>
+    AOS.init();
+</script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">

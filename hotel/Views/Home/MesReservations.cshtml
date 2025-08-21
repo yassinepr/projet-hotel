@@ -1,0 +1,276 @@
+﻿@model IEnumerable<hotel.Models.Reservations>
+
+<h2 class="text-center my-4 fw-bold">Mes Réservations</h2>
+
+@if (TempData["Message"] != null)
+{
+    <div class="alert alert-success text-center">
+        @TempData["Message"]
+    </div>
+}
+
+
+<div class="row">
+    @if (Model != null && Model.Any())
+    {
+        foreach (var reservation in Model)
+        {
+            if (reservation.Status != "Accepted" && reservation.Status != "Rejected")
+            {
+                <div class="col-md-6 col-lg-4 mb-4">
+                    <div class="card reservation-card shadow-sm">
+                        <div class="card-header position-relative">
+                            @if (!string.IsNullOrEmpty(reservation.Chambre?.ImageUrl))
+                            {
+                                <img src="@Url.Content(reservation.Chambre.ImageUrl)" class="card-img-top room-image" alt="Image de la chambre">
+                            }
+                            else
+                            {
+                                <img src="@Url.Content("~/Content/images/hotel-room-placeholder.jpg")" class="card-img-top room-image" alt="Chambre non disponible">
+                            }
+                            <div class="badge bg-primary position-absolute top-0 end-0 m-3 shadow">Disponibilité</div>
+                        </div>
+                        <div class="card-body">
+                            <h5 class="card-title text-center">
+                                <i class="fas fa-bed"></i> @(reservation.Chambre != null ? reservation.Chambre.Nom : "Chambre non disponible")
+                            </h5>
+                            <p class="card-text"><strong><i class="fas fa-user"></i> Client:</strong> @reservation.NomClient @reservation.PrenomClient</p>
+                            <p class="card-text"><strong><i class="fas fa-birthday-cake"></i> Date de Naissance:</strong> @reservation.DateNaissance.ToString("dd/MM/yyyy")</p>
+                            <p class="card-text"><strong><i class="fas fa-map-marker-alt"></i> Adresse:</strong> @reservation.Adresse</p>
+                            <div class="reservation-dates my-3">
+                                <p class="card-text"><strong><i class="fas fa-calendar-alt"></i> Date de Début:</strong> @reservation.DateDebut.ToString("dd/MM/yyyy")</p>
+                                <p class="card-text"><strong><i class="fas fa-calendar-alt"></i> Date de Fin:</strong> @reservation.DateFin.ToString("dd/MM/yyyy")</p>
+                            </div>
+                            <p class="card-text price-text"><strong><i class="fas fa-dollar-sign"></i> Prix Total:</strong> @((reservation.PrixTotal * 1.15m).ToString("C"))</p>
+
+                            <div class="d-flex justify-content-between mt-3">
+                                <a href="@Url.Action("EditReservation", "Home", new { id = reservation.Id })" class="btn btn-outline-primary btn-sm rounded-pill px-3 shadow-sm" title="Modifier la réservation">
+                                    <i class="fas fa-edit"></i> Modifier
+                                </a>
+
+                                @using (Html.BeginForm("CancelReservation", "Home", new { id = reservation.Id }, FormMethod.Post))
+                                {
+                                    @Html.AntiForgeryToken()
+
+                                    var dateNow = DateTime.Now;
+                                    var daysUntilArrival = (reservation.DateDebut - dateNow).TotalDays;
+
+                                    if (daysUntilArrival > 1)
+                                    {
+                                        <button type="button" class="btn btn-outline-danger btn-sm rounded-pill px-3 shadow-sm cancelButton" data-reservation-id="@reservation.Id" title="Annuler">
+                                            <i class="fas fa-ban"></i> Annuler
+                                        </button>
+
+                                        <small class="text-muted">Annulation sans frais possible.</small>
+                                    }
+                                    else if (daysUntilArrival <= 1 && daysUntilArrival > 0)
+                                    {
+                                        <button type="submit" class="btn btn-outline-danger btn-sm rounded-pill px-3 shadow-sm" onclick="return confirm('Voulez-vous vraiment annuler cette réservation ?');" title="Annulation avec frais possibles">
+                                            <i class="fas fa-ban"></i> Annuler
+                                        </button>
+                                        <small class="text-warning">Attention : annulation avec frais possibles.</small>
+                                    }
+                                    else
+                                    {
+                                        <small class="text-danger">Annulation impossible : le délai de 24h avant la date d'arrivée est dépassé.</small>
+                                    }
+                                }
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            }
+        }
+    }
+    else
+    {
+        <div class="col-12 text-center text-muted">
+            <p>Aucune réservation trouvée.</p>
+        </div>
+    }
+</div>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+
+<style>
+    :root {
+        --primary-color: #0d6efd;
+        --danger-color: #dc3545;
+        --card-bg-light: #f8f9fa;
+        --card-bg-dark: #343a40;
+        --text-color-light: #495057;
+        --text-color-dark: #f8f9fa;
+        --hover-transform: translateY(-5px);
+        --hover-shadow: rgba(0, 0, 0, 0.1);
+    }
+
+    .reservation-card {
+        border: none;
+        border-radius: 15px;
+        background-color: var(--card-bg-light);
+        transition: transform 0.2s ease-in-out, box-shadow 0.2s ease-in-out;
+    }
+
+        .reservation-card:hover {
+            transform: var(--hover-transform);
+            box-shadow: 0 6px 20px var(--hover-shadow);
+        }
+
+    .room-image {
+        border-top-left-radius: 15px;
+        border-top-right-radius: 15px;
+        height: 200px;
+        object-fit: cover;
+    }
+
+    .card-title {
+        font-size: 1.5rem;
+        font-weight: bold;
+        color: var(--text-color-light);
+    }
+
+    .card-text {
+        font-size: 1rem;
+        color: var(--text-color-light);
+    }
+
+    .price-text {
+        font-size: 1.2rem;
+        font-weight: bold;
+        color: var(--primary-color);
+    }
+
+    .btn-outline-primary, .btn-outline-danger {
+        border-radius: 20px;
+        font-weight: 600;
+        transition: color 0.3s, background-color 0.3s, box-shadow 0.3s;
+    }
+
+        .btn-outline-primary:hover, .btn-outline-danger:hover {
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.2);
+        }
+
+    .badge {
+        font-size: 0.75rem;
+    }
+
+    .btn-sm i {
+        margin-right: 5px;
+    }
+
+    h2 {
+        font-weight: 700;
+        color: var(--text-color-light);
+    }
+
+    .dark-mode .reservation-card {
+        background-color: var(--card-bg-dark);
+    }
+
+    .dark-mode .card-title,
+    .dark-mode .card-text,
+    .dark-mode h2,
+    .dark-mode .text-muted,
+    .dark-mode small.text-muted,
+    .dark-mode small.text-warning,
+    .dark-mode small.text-danger {
+        color: var(--text-color-dark) !important;
+    }
+
+    .dark-mode .btn-outline-primary {
+        color: var(--primary-color);
+    }
+
+    .dark-mode .btn-outline-danger {
+        color: var(--danger-color);
+    }
+
+    .dark-mode .btn-outline-primary:hover {
+        background-color: var(--primary-color);
+        color: #fff;
+    }
+
+    .dark-mode .btn-outline-danger:hover {
+        background-color: var(--danger-color);
+        color: #fff;
+    }
+</style>
+
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        const prefersDarkScheme = window.matchMedia("(prefers-color-scheme: dark)");
+        const currentTheme = localStorage.getItem("theme");
+
+        if (currentTheme === "dark") {
+            document.body.classList.add("dark-mode");
+        } else if (currentTheme === "light") {
+            document.body.classList.add("light-mode");
+        } else {
+            if (prefersDarkScheme.matches) {
+                document.body.classList.add("dark-mode");
+            } else {
+                document.body.classList.add("light-mode");
+            }
+        }
+
+        prefersDarkScheme.addEventListener('change', (e) => {
+            if (e.matches) {
+                document.body.classList.add("dark-mode");
+                document.body.classList.remove("light-mode");
+                localStorage.setItem("theme", "dark");
+            } else {
+                document.body.classList.add("light-mode");
+                document.body.classList.remove("dark-mode");
+                localStorage.setItem("theme", "light");
+            }
+        });
+
+        const themeToggleButton = document.getElementById("theme-toggle");
+        themeToggleButton.addEventListener('click', function () {
+            if (document.body.classList.contains("dark-mode")) {
+                document.body.classList.remove("dark-mode");
+                document.body.classList.add("light-mode");
+                localStorage.setItem("theme", "light");
+            } else {
+                document.body.classList.remove("light-mode");
+                document.body.classList.add("dark-mode");
+                localStorage.setItem("theme", "dark");
+            }
+        });
+    });
+
+</script>
+<script src="https://cdn.jsdelivr.net/npm/sweetalert2@11"></script>
+<script>
+    document.addEventListener('DOMContentLoaded', function () {
+        document.querySelectorAll('.cancelButton').forEach(function(button) {
+            button.addEventListener('click', function () {
+                var reservationId = this.getAttribute('data-reservation-id');
+                Swal.fire({
+                    title: 'Voulez-vous vraiment annuler cette réservation ?',
+                    text: "Cette action est irréversible!",
+                    icon: 'warning',
+                    showCancelButton: true,
+                    confirmButtonColor: '#d33',
+                    cancelButtonColor: '#3085d6',
+                    confirmButtonText: 'Oui, annuler',
+                    cancelButtonText: 'Annuler'
+                }).then((result) => {
+                    if (result.isConfirmed) {
+                        const form = document.createElement('form');
+                        form.method = 'post';
+                        form.action = '@Url.Action("CancelReservation", "Home")/' + reservationId;
+                        form.innerHTML = '@Html.AntiForgeryToken()';
+                        document.body.appendChild(form);
+                        form.submit();
+                    }
+                });
+            });
+        });
+    });
+</script>
+
+<a href="@Url.Action("MyReservations", "Home")" class="btn btn-lg d-flex align-items-center justify-content-center" style="gap: 8px; background-color: #007bff; color: white;">
+    <i class="fas fa-history"></i>
+    Voir Mon Historique de Réservations
+</a>

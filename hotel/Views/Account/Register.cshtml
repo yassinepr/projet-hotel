@@ -1,0 +1,194 @@
+﻿@model hotel.Models.User
+
+@{
+    ViewBag.Title = "Inscription";
+}
+
+<h2><i class="fas fa-user-plus"></i> Inscription</h2>
+
+<!-- Affichage des messages de succès et d'erreur -->
+@if (TempData["SuccessMessage"] != null)
+{
+    <div class="alert alert-success">
+        @TempData["SuccessMessage"]
+    </div>
+}
+
+@if (TempData["ErrorMessage"] != null)
+{
+    <div class="alert alert-danger">
+        @TempData["ErrorMessage"]
+    </div>
+}
+
+@using (Html.BeginForm("Register", "Account", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+
+    <div class="form-horizontal">
+        <h4>Créer un compte</h4>
+        <hr />
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Nom, new { @class = "control-label col-md-2" })
+            <div class="col-md-10 input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-user"></i></span>
+                </div>
+                @Html.EditorFor(model => model.Nom, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Nom, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Prenom, new { @class = "control-label col-md-2" })
+            <div class="col-md-10 input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-user-tag"></i></span>
+                </div>
+                @Html.EditorFor(model => model.Prenom, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Prenom, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.Email, new { @class = "control-label col-md-2" })
+            <div class="col-md-10 input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-envelope"></i></span>
+                </div>
+                @Html.EditorFor(model => model.Email, new { htmlAttributes = new { @class = "form-control" } })
+                @Html.ValidationMessageFor(model => model.Email, "", new { @class = "text-danger" })
+            </div>
+        </div>
+
+        <div class="form-group">
+            @Html.LabelFor(model => model.MotDePasse, "Mot de passe", new { @class = "control-label col-md-2" })
+            <div class="col-md-10 input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                </div>
+                @Html.PasswordFor(model => model.MotDePasse, new { htmlAttributes = new { @class = "form-control", id = "MotDePasse" } })
+                <div class="input-group-append">
+                    <span class="input-group-text toggle-password" onclick="togglePasswordVisibility('MotDePasse', this)">
+                        <i class="fas fa-eye"></i>
+                    </span>
+                </div>
+                @Html.ValidationMessageFor(model => model.MotDePasse, "", new { @class = "text-danger" })
+            </div>
+            <ul id="passwordCriteria" class="list-unstyled mt-2">
+                <li id="length" class="invalid"><i class="fas fa-times-circle"></i> Au moins 8 caractères</li>
+                <li id="uppercase" class="invalid"><i class="fas fa-times-circle"></i> Une lettre majuscule</li>
+                <li id="lowercase" class="invalid"><i class="fas fa-times-circle"></i> Une lettre minuscule</li>
+                <li id="number" class="invalid"><i class="fas fa-times-circle"></i> Un chiffre</li>
+            </ul>
+            <div class="progress mt-2">
+                <div id="passwordStrength" class="progress-bar" role="progressbar" style="width: 0;"></div>
+            </div>
+        </div>
+
+        <div class="form-group">
+            <label for="ConfirmMotDePasse" class="control-label col-md-2">Confirmer le mot de passe</label>
+            <div class="col-md-10 input-group">
+                <div class="input-group-prepend">
+                    <span class="input-group-text"><i class="fas fa-lock"></i></span>
+                </div>
+                <input type="password" class="form-control" id="ConfirmMotDePasse" placeholder="Confirmer le mot de passe" />
+                <div class="input-group-append">
+                    <span class="input-group-text toggle-password" onclick="togglePasswordVisibility('ConfirmMotDePasse', this)">
+                        <i class="fas fa-eye"></i>
+                    </span>
+                </div>
+            </div>
+            <div id="confirmPasswordMessage" class="text-danger mt-2"></div>
+        </div>
+
+        <div class="form-group">
+            <div class="col-md-offset-2 col-md-10">
+                <button type="submit" class="btn btn-primary" id="submitButton" disabled>
+                    <i class="fas fa-user-plus"></i> S'inscrire
+                </button>
+            </div>
+        </div>
+    </div>
+}
+
+<script>
+    document.addEventListener("DOMContentLoaded", () => {
+        const passwordField = document.getElementById("MotDePasse");
+        const confirmPasswordField = document.getElementById("ConfirmMotDePasse");
+        const submitButton = document.getElementById("submitButton");
+        const passwordStrengthBar = document.getElementById("passwordStrength");
+
+        const criteria = {
+            length: /.{8,}/,
+            uppercase: /[A-Z]/,
+            lowercase: /[a-z]/,
+            number: /[0-9]/
+        };
+
+        const passwordCriteria = {
+            length: document.getElementById("length"),
+            uppercase: document.getElementById("uppercase"),
+            lowercase: document.getElementById("lowercase"),
+            number: document.getElementById("number"),
+        };
+
+        function validatePassword(password) {
+            let validCount = 0;
+            for (let [key, regex] of Object.entries(criteria)) {
+                if (regex.test(password)) {
+                    passwordCriteria[key].classList.replace("invalid", "valid");
+                    passwordCriteria[key].querySelector("i").classList.replace("fa-times-circle", "fa-check-circle");
+                    validCount++;
+                } else {
+                    passwordCriteria[key].classList.replace("valid", "invalid");
+                    passwordCriteria[key].querySelector("i").classList.replace("fa-check-circle", "fa-times-circle");
+                }
+            }
+            passwordStrengthBar.style.width = (validCount / Object.keys(criteria).length) * 100 + "%";
+            passwordStrengthBar.className = validCount === 4 ? "progress-bar bg-success" : "progress-bar bg-warning";
+            return validCount === 4;
+        }
+
+        function checkPasswords() {
+            const passwordsMatch = passwordField.value === confirmPasswordField.value;
+            document.getElementById("confirmPasswordMessage").textContent = passwordsMatch ? "" : "Les mots de passe ne correspondent pas.";
+            submitButton.disabled = !validatePassword(passwordField.value) || !passwordsMatch;
+        }
+
+        passwordField.addEventListener("input", () => {
+            validatePassword(passwordField.value);
+            checkPasswords();
+        });
+
+        confirmPasswordField.addEventListener("input", checkPasswords);
+    });
+
+    function togglePasswordVisibility(fieldId, iconElement) {
+        const field = document.getElementById(fieldId);
+        const icon = iconElement.querySelector("i");
+        if (field.type === "password") {
+            field.type = "text";
+            icon.classList.replace("fa-eye", "fa-eye-slash");
+        } else {
+            field.type = "password";
+            icon.classList.replace("fa-eye-slash", "fa-eye");
+        }
+    }
+</script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
+<style>
+    .valid {
+        color: green;
+    }
+
+    .invalid {
+        color: red;
+    }
+
+    .progress-bar {
+        transition: width 0.3s;
+    }
+</style>

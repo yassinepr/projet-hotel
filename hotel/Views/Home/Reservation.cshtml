@@ -1,0 +1,172 @@
+﻿@model hotel.Models.Reservations
+
+@{
+    ViewBag.Title = "Réserver une chambre";
+}
+
+<h2>Réserver une chambre</h2>
+
+@using (Html.BeginForm("MakeReservation", "Home", FormMethod.Post))
+{
+    @Html.AntiForgeryToken()
+    @Html.HiddenFor(model => model.ChambreId)
+
+    <div class="form-group">
+        <label><i class="fas fa-user"></i> @Html.LabelFor(model => model.NomClient, "Nom")</label>
+        @Html.TextBoxFor(model => model.NomClient, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.NomClient, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        <label><i class="fas fa-user"></i> @Html.LabelFor(model => model.PrenomClient, "Prénom")</label>
+        @Html.TextBoxFor(model => model.PrenomClient, new { @class = "form-control" })
+        @Html.ValidationMessageFor(model => model.PrenomClient, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        <label><i class="fas fa-birthday-cake"></i> @Html.LabelFor(model => model.DateNaissance, "Date de naissance")</label>
+        @Html.TextBoxFor(model => model.DateNaissance, new { @class = "form-control", @type = "date" })
+        @Html.ValidationMessageFor(model => model.DateNaissance, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        <label><i class="fas fa-calendar-alt"></i> @Html.LabelFor(model => model.DateDebut, "Arrivée")</label>
+        @Html.TextBoxFor(model => model.DateDebut, new { @class = "form-control", @type = "date", @id = "dateDebut", min = DateTime.Now.ToString("yyyy-MM-dd") })
+        @Html.ValidationMessageFor(model => model.DateDebut, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        <label><i class="fas fa-calendar-alt"></i> @Html.LabelFor(model => model.DateFin, "Départ")</label>
+        @Html.TextBoxFor(model => model.DateFin, new { @class = "form-control", @type = "date", @id = "dateFin", @min = DateTime.Now.ToString("yyyy-MM-dd") })
+        @Html.ValidationMessageFor(model => model.DateFin, "", new { @class = "text-danger" })
+    </div>
+
+    <div class="form-group">
+        <label><i class="fas fa-dollar-sign"></i> Prix de la chambre</label>
+        <input type="text" id="prixChambre" class="form-control" value="@Model.Chambre.Prix" readonly />
+    </div>
+
+    <div class="form-group">
+        <label><i class="fas fa-dollar-sign"></i> Taxes (15%)</label>
+        <input type="text" id="taxes" class="form-control" readonly />
+    </div>
+
+    <div class="form-group">
+        <label><i class="fas fa-dollar-sign"></i> Prix total à payer (avec taxes)</label>
+        <input type="text" id="prixTotal" class="form-control" readonly />
+    </div>
+
+    <div class="form-group">
+        <label><i class="fas fa-map-marker-alt"></i> Recherche d'adresse</label>
+        <div class="input-group">
+            <input type="text" id="address-search" class="form-control" placeholder="Entrez un lieu, une adresse ou un code postal">
+            <div class="input-group-append">
+                <button class="btn btn-primary" type="button" id="search-button"><i class="fas fa-search"></i> Rechercher</button>
+            </div>
+        </div>
+        <small class="form-text text-muted">Vous pouvez rechercher par adresse complète, code postal ou nom de lieu.</small>
+    </div>
+
+    <div class="form-group">
+        <label><i class="fas fa-map-marker-alt"></i> Adresse</label>
+        @Html.TextBoxFor(model => model.Adresse, new { @class = "form-control", id = "address-input", placeholder = "Cliquez sur la carte pour sélectionner l'adresse" })
+        @Html.ValidationMessageFor(model => model.Adresse, "", new { @class = "text-danger" })
+        <div id="map" style="height: 400px; width: 100%;"></div>
+    </div>
+
+    <button type="submit" class="btn btn-primary"><i class="fas fa-check"></i> Réserver</button>
+}
+
+<link rel="stylesheet" href="https://unpkg.com/leaflet/dist/leaflet.css" />
+<script src="https://unpkg.com/leaflet/dist/leaflet.js"></script>
+
+<script>
+    let map = L.map('map').setView([45.5017, -73.5673], 13);
+
+    L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+        attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors'
+    }).addTo(map);
+
+    let marker;
+
+    map.on('click', function (e) {
+        if (marker) {
+            marker.setLatLng(e.latlng);
+        } else {
+            marker = L.marker(e.latlng).addTo(map);
+        }
+
+        fetch(`https://nominatim.openstreetmap.org/reverse?format=json&lat=${e.latlng.lat}&lon=${e.latlng.lng}`)
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById('address-input').value = data.display_name;
+            });
+    });
+
+    function searchAddress() {
+        const query = document.getElementById('address-search').value;
+        if (query.trim()) {
+            fetch(`https://nominatim.openstreetmap.org/search?format=json&q=${query}`)
+                .then(response => response.json())
+                .then(data => {
+                    if (data.length > 0) {
+                        const location = data[0];
+                        const latLng = [location.lat, location.lon];
+                        map.setView(latLng, 13);
+                        if (marker) {
+                            marker.setLatLng(latLng);
+                        } else {
+                            marker = L.marker(latLng).addTo(map);
+                        }
+                        document.getElementById('address-input').value = location.display_name;
+                    } else {
+                        alert('Aucune adresse trouvée.');
+                    }
+                })
+                .catch(error => console.error('Erreur:', error));
+        } else {
+            alert('Veuillez entrer une adresse ou un code postal.');
+        }
+    }
+
+    document.getElementById('search-button').addEventListener('click', searchAddress);
+    document.getElementById('address-search').addEventListener('keypress', function (e) {
+        if (e.key === 'Enter') {
+            searchAddress();
+        }
+    });
+
+    document.getElementById('dateDebut').addEventListener('change', function () {
+        const dateDebut = document.getElementById('dateDebut').value;
+        document.getElementById('dateFin').setAttribute('min', dateDebut);
+        calculatePrixTotal();
+    });
+
+    document.getElementById('dateDebut').addEventListener('change', calculatePrixTotal);
+    document.getElementById('dateFin').addEventListener('change', calculatePrixTotal);
+
+    function calculatePrixTotal() {
+        const dateDebut = document.getElementById('dateDebut').value;
+        const dateFin = document.getElementById('dateFin').value;
+
+        if (dateDebut && dateFin) {
+            const debut = new Date(dateDebut);
+            const fin = new Date(dateFin);
+            const diffTime = Math.abs(fin - debut);
+            const diffDays = Math.ceil(diffTime / (1000 * 60 * 60 * 24));
+
+            const prixParNuit = @Model.Chambre.Prix;
+            const prixTotalChambre = prixParNuit * diffDays;
+
+            const tauxTaxes = 0.15;
+            const taxes = prixTotalChambre * tauxTaxes;
+            const prixTotalAvecTaxes = prixTotalChambre + taxes;
+
+            document.getElementById('prixChambre').value = prixTotalChambre.toFixed(2) + " $";
+            document.getElementById('taxes').value = taxes.toFixed(2) + " $";
+            document.getElementById('prixTotal').value = prixTotalAvecTaxes.toFixed(2) + " $";
+        }
+    }
+</script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">

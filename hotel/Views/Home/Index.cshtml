@@ -1,0 +1,538 @@
+﻿@model IEnumerable<hotel.Models.Commentaire>
+@using System.Linq
+
+@{
+    ViewBag.Title = "Hôtel - Page d'accueil";
+}
+
+<style>
+    body {
+        background-color: #fff;
+        color: #333;
+        margin: 0;
+        padding: 0;
+        box-sizing: border-box;
+        width: 100vw;
+        overflow-x: hidden;
+    }
+
+body.dark-mode {
+    background-color: #121212;
+    color: #E0E0E0; 
+}
+
+.banner {
+    position: relative;
+    width: 100%;
+    height: 80vh;
+    background-image: url('@Url.Content("~/Content/images/back.jpg")');
+    background-size: cover;
+    background-position: center;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    overflow: hidden;
+}
+
+.banner-text {
+    color: white;
+    text-align: center;
+    font-size: 48px;
+    font-weight: bold;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.banner-subtext {
+    color: white;
+    text-align: center;
+    font-size: 24px;
+    text-shadow: 1px 1px 3px rgba(0, 0, 0, 0.5);
+    margin-top: 10px;
+    opacity: 0;
+    transform: translateY(20px);
+    transition: opacity 1s ease, transform 1s ease;
+}
+
+.banner:hover .banner-text,
+.banner:hover .banner-subtext {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+body.dark-mode .banner-text,
+body.dark-mode .banner-subtext {
+    color: #E0E0E0;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8); 
+}
+
+.section-row {
+    width: 100%; 
+    padding: 20px 5%; 
+    background-color: rgba(255, 255, 255, 0.85);
+    border-radius: 10px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.1);
+    display: flex;
+    align-items: center;
+    margin-bottom: 50px;
+}
+
+
+body.dark-mode .section-row {
+    background-color: rgba(30, 30, 30, 0.85); 
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
+}
+
+.section-row img {
+    width: 40%;
+    height: auto;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+
+body.dark-mode .section-row img {
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.6); 
+}
+
+.section-desc {
+    width: 60%;
+    padding-left: 40px;
+}
+
+.section-desc h5 {
+    font-size: 28px;
+    font-weight: bold;
+    color: #003366;
+    font-family: 'Poppins', sans-serif;
+}
+
+body.dark-mode .section-desc h5 {
+    color: #E0E0E0; 
+}
+
+.section-desc p {
+    font-size: 18px;
+    color: #555555;
+    line-height: 1.8;
+    font-family: 'Roboto', sans-serif;
+}
+
+body.dark-mode .section-desc p {
+    color: #B0B0B0; 
+}
+
+.avis-section {
+    margin-top: 30px;
+}
+
+.avis {
+    background-color: rgba(255, 255, 255, 0.85);
+    padding: 20px;
+    margin-bottom: 20px;
+    border-radius: 10px;
+    box-shadow: 0 0 10px rgba(0, 0, 0, 0.1);
+}
+
+body.dark-mode .avis {
+    background-color: rgba(30, 30, 30, 0.85);
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.6);
+}
+
+.avis h4 {
+    font-size: 20px;
+    font-weight: bold;
+    color: #FF7F50; 
+}
+
+body.dark-mode .avis h4 {
+    color: #FF7F50; 
+}
+
+.avis p {
+    font-size: 13px;
+    line-height: 1.5;
+    font-family: 'Roboto', sans-serif;
+}
+
+.avis small {
+    font-size: 13px;
+    color: #555555;
+}
+
+body.dark-mode .avis small {
+    color: #B0B0B0;
+}
+
+.stars {
+    color: #FF7F50;
+}
+
+.btn-primary {
+    background-color: #FF7F50;
+    border: none;
+    color: #fff;
+    padding: 10px 20px;
+    border-radius: 50px;
+    transition: background-color 0.3s ease;
+}
+
+.btn-primary:hover {
+    background-color: #003366;
+    color: white;
+}
+
+body.dark-mode .btn-primary {
+    background-color: #FF7F50;
+    color: #fff;
+}
+
+body.dark-mode .btn-primary:hover {
+    background-color: #003366; 
+}
+
+.services-section {
+    padding: 40px 20px;
+    background-color: #f9f9f9;
+    text-align: center;
+}
+
+.services-section h3 {
+    font-size: 24px;
+    margin-bottom: 30px;
+    color: #333;
+}
+
+.header-icon {
+    width: 30px;
+    height: 30px;
+    vertical-align: middle;
+    margin-right: 8px;
+}
+
+.services-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.service-item {
+    flex: 1 1 200px;
+    max-width: 250px;
+    text-align: center;
+    padding: 20px;
+    border: 1px solid #ddd;
+    border-radius: 10px;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1);
+    background-color: #fff;
+    transition: transform 0.3s;
+    overflow: hidden;
+}
+
+.service-item:hover {
+    transform: translateY(-5px);
+}
+
+.service-icon {
+    width: 100%;
+    display: flex;
+    justify-content: center;
+    margin-bottom: 10px;
+    overflow: hidden;
+}
+
+.service-icon-img {
+    width: 80px;
+    height: 80px;
+}
+
+
+.service-icon-high-end .service-icon-img {
+    animation: subtleZoom 3s ease-in-out infinite;
+}
+
+@@keyframes subtleZoom {
+    0%, 100% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+}
+
+.service-icon-jacuzzi .service-icon-img {
+    animation: steam 4s ease-in-out infinite;
+}
+
+@@keyframes steam {
+    0%, 100% { transform: translateY(0); opacity: 0.8; }
+    50% { transform: translateY(-5px); opacity: 1; }
+}
+
+.service-icon-entry .service-icon-img {
+    animation: sideToSide 2s ease-in-out infinite;
+}
+
+@@keyframes sideToSide {
+    0%, 100% { transform: translateX(0); }
+    50% { transform: translateX(10px); }
+}
+
+.service-icon-location .service-icon-img {
+    animation: pulse 2s infinite;
+}
+
+@@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}
+
+.service-title {
+    font-size: 18px;
+    font-weight: bold;
+    margin-bottom: 8px;
+    color: #333;
+}
+
+.service-description {
+    font-size: 14px;
+    color: #666;
+    line-height: 1.5;
+}
+    .services-section {
+        padding: 40px 20px;
+        background-color: #f9f9f9; 
+        text-align: center;
+    }
+
+    body.dark-mode .services-section {
+        background-color: #1E1E1E; 
+    }
+
+    .services-container {
+        display: flex;
+        justify-content: space-between;
+        flex-wrap: wrap;
+        gap: 20px;
+    }
+
+    .service-item {
+        flex: 1 1 200px;
+        max-width: 250px;
+        text-align: center;
+        padding: 20px;
+        border: 1px solid #ddd;
+        border-radius: 10px;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.1); 
+        background-color: #fff;
+        transition: transform 0.3s, background-color 0.3s, color 0.3s;
+    }
+
+        .service-item:hover {
+            transform: translateY(-5px);
+        }
+
+    body.dark-mode .service-item {
+        background-color: #333; 
+        border: 1px solid #555; 
+        color: #E0E0E0; 
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.5); 
+    }
+    .service-title {
+        font-size: 18px;
+        font-weight: bold;
+        margin-bottom: 8px;
+        color: #333; 
+    }
+
+    body.dark-mode .service-title {
+        color: #FFFFFF; 
+    }
+
+    .service-description {
+        font-size: 14px;
+        color: #666; 
+        line-height: 1.5;
+    }
+
+    body.dark-mode .service-description {
+        color: #CCCCCC; 
+    }
+
+    .service-icon-img {
+        width: 80px; 
+        height: 80px;
+        transition: width 0.3s, height 0.3s;
+    }
+
+    body.dark-mode .service-icon-img {
+        width: 100px;
+        height: 100px;
+    }
+
+    .services-section h3 {
+        font-size: 24px;
+        color: #333; 
+        margin-bottom: 30px;
+    }
+
+    body.dark-mode .services-section h3 {
+        color: #FFFFFF;
+    }
+
+
+</style>
+
+
+<div class="container mt-5">
+    <div class="banner">
+        <div>
+            <div class="banner-text">Hôtel For You</div>
+            <div class="banner-subtext">Profitez d'une expérience inoubliable</div>
+        </div>
+    </div>
+</div>
+<div class="services-container">
+    <div class="service-item service-icon-high-end" data-aos="fade-up">
+        <div class="service-icon">
+            <img src="~/Content/images/award-badge.png" alt="Premium services icon" class="service-icon-img">
+        </div>
+        <div class="service-title">Services haut de gamme</div>
+        <div class="service-description">
+            Une sélection de services de standing pour un séjour mémorable à Bordeaux.
+        </div>
+    </div>
+
+    <div class="service-item service-icon-jacuzzi" data-aos="fade-up" data-aos-delay="100">
+        <div class="service-icon">
+            <img src="~/Content/images/jacuzzi.png" alt="Jacuzzi icon" class="service-icon-img">
+        </div>
+        <div class="service-title">Jacuzzi privatif</div>
+        <div class="service-description">
+            Des jacuzzis sont disponibles dans les suites pour un usage privatif illimité!
+        </div>
+    </div>
+
+    <div class="service-item service-icon-entry" data-aos="fade-up" data-aos-delay="200">
+        <div class="service-icon">
+            <img src="~/Content/images/hotel-key.png" alt="Independent entry icon" class="service-icon-img">
+        </div>
+        <div class="service-title">Entrée indépendante</div>
+        <div class="service-description">
+            Déchargez-vous du stress de l’arrivée grâce au check-in autonome dès 16h.
+        </div>
+    </div>
+
+    <div class="service-item service-icon-location" data-aos="fade-up" data-aos-delay="300">
+        <div class="service-icon">
+            <img src="~/Content/images/river.png" alt="Downtown location icon" class="service-icon-img">
+        </div>
+        <div class="service-title">Au centre ville</div>
+        <div class="service-description">
+            Le cœur de Bordeaux, ses boutiques et la Garonne sont à un jet de pierre.
+        </div>
+    </div>
+</div>
+
+
+
+
+
+
+<section class="activities-section mt-5">
+    <h3><i class="fas fa-dumbbell"></i> Nos Activités</h3>
+
+    <div class="section-row" data-aos="fade-up" data-aos-delay="200">
+        <img src="~/Content/images/1.jpg" alt="Randonnée en montagne">
+        <div class="section-desc">
+            <h5>Randonnée en montagne</h5>
+            <p>
+                Découvrez les paysages magnifiques en participant à nos randonnées guidées en montagne. Une expérience unique pour les amateurs de nature, avec des vues spectaculaires sur la vallée et la faune locale.
+            </p>
+        </div>
+    </div>
+
+    <div class="section-row" data-aos="fade-up" data-aos-delay="300">
+        <img src="~/Content/images/2.jpg" alt="Spa et bien-être">
+        <div class="section-desc">
+            <h5>Spa et bien-être</h5>
+            <p>
+                Détendez-vous avec nos soins de spa luxueux, parfaits pour une relaxation totale. Nos installations modernes offrent une gamme complète de massages, soins du visage et services de bien-être pour tous.
+            </p>
+        </div>
+    </div>
+
+    <div class="section-row" data-aos="fade-up" data-aos-delay="400">
+        <img src="~/Content/images/3.jpg" alt="Cours de yoga">
+        <div class="section-desc">
+            <h5>Cours de yoga</h5>
+            <p>
+                Participez à nos séances de yoga pour vous ressourcer et atteindre un état de sérénité. Que vous soyez un débutant ou un expert, nos instructeurs sauront vous guider à travers des exercices apaisants et bénéfiques pour le corps et l'esprit.
+            </p>
+        </div>
+    </div>
+
+    <div class="section-row" data-aos="fade-up" data-aos-delay="500">
+        <img src="~/Content/images/4.jpg" alt="Activités nautiques">
+        <div class="section-desc">
+            <h5>Activités nautiques</h5>
+            <p>
+                Explorez les eaux environnantes avec nos activités nautiques : kayak, paddle, et bien plus. Que vous soyez à la recherche d'aventures aquatiques ou de détente en bord de mer, nos activités nautiques vous offriront une expérience inoubliable.
+            </p>
+        </div>
+    </div>
+
+    <div class="section-row" data-aos="fade-up" data-aos-delay="600">
+        <img src="~/Content/images/5.jpg" alt="Dîners gastronomiques">
+        <div class="section-desc">
+            <h5>Dîners gastronomiques</h5>
+            <p>
+                Savourez des plats exquis préparés par nos chefs lors de dîners gastronomiques mémorables. Découvrez une cuisine locale raffinée, utilisant les meilleurs ingrédients de la région pour créer des plats qui raviront vos papilles.
+            </p>
+        </div>
+    </div>
+</section>
+
+<div class="section-row" data-aos="fade-up" data-aos-delay="600">
+    <section class="client-reviews mt-5">
+        <h3><i class="fas fa-comments"></i> Qu'est-ce que nos clients disent de nous</h3>
+        <div class="row avis-section">
+            @if (Model != null && Model.Any())
+            {
+                foreach (var commentaire in Model)
+                {
+                    <div class="col-md-4 avis">
+                        <h4>
+                            Note : @commentaire.Note / 5
+                            <span class="stars">
+                                @for (int i = 0; i < commentaire.Note; i++)
+                                {
+                                    <i class="fa fa-star"></i>
+                                }
+                            </span>
+                        </h4>
+                        <p>@commentaire.Contenu</p>
+                        <small><i class="fas fa-user"></i> - @commentaire.UserEmail, le @commentaire.Date.ToString("dd/MM/yyyy")</small>
+                    </div>
+                }
+            }
+            else
+            {
+                <div class="col-md-12">
+                    <p><i class="fas fa-info-circle"></i> Aucun avis n'a encore été soumis.</p>
+                </div>
+            }
+        </div>
+    </section>
+</div>
+<a href="@Url.Action("Avis", "Home")" class="btn btn-primary mt-3">
+    <i class="fas fa-pen"></i> Laisser un avis
+</a>
+
+<link href="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.css" rel="stylesheet">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/aos/2.3.4/aos.js"></script>
+<script>
+    AOS.init();
+</script>
+
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css" />
